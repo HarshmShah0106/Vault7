@@ -1,0 +1,19 @@
+# Vault7 — Streamlit
+
+Interactive educational threshold cryptography with dynamic k-of-n configuration, polynomial ambiguity, exact Lagrange reconstruction and discrete finite-field demonstrations.
+
+## Run
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Open http://localhost:8501. Select four keys and then five to see the default threshold demonstration. Adjust the threshold and holder count as desired.
+
+## Tests
+```
+python -m pytest tests -v
+```
+
+The application is educational, not a production vault. The legacy React/FastAPI code remains available for reference.
