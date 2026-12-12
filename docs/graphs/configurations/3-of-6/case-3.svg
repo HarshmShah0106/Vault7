@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="3-of-6 Scenario with 3 selected shares">
+  <defs>
+    <radialGradient id="v7Glow" cx="18%" cy="10%" r="85%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#080C14" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="plotClip">
+      <rect x="64" y="64" width="664" height="322" rx="8"/>
+    </clipPath>
+  </defs>
+  <rect width="760" height="440" rx="16" fill="#080C14"/>
+  <rect width="760" height="440" rx="16" fill="url(#v7Glow)"/>
+  <rect x="1" y="1" width="758" height="438" rx="15" fill="none" stroke="#94A3B8" stroke-opacity="0.16"/>
+
+  <text x="24" y="34" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="16" font-weight="600">3-of-6 Threshold — 3 of 6 Shares Selected (deg &#8804; 2)</text>
+  <text x="736" y="34" text-anchor="end" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">UNLOCKED (S = 7)</text>
+  <rect x="64.0" y="64.0" width="664.0" height="322.0" rx="8" fill="#101827" fill-opacity="0.65" stroke="#94A3B8" stroke-opacity="0.14"/>
+  <line x1="84.8" y1="64.0" x2="84.8" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="84.8" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">-1</text>
+  <line x1="188.5" y1="64.0" x2="188.5" y2="386.0" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="188.5" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">0</text>
+  <line x1="292.2" y1="64.0" x2="292.2" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="292.2" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">1</text>
+  <line x1="396.0" y1="64.0" x2="396.0" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="396.0" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">2</text>
+  <line x1="499.8" y1="64.0" x2="499.8" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="499.8" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">3</text>
+  <line x1="603.5" y1="64.0" x2="603.5" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="603.5" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">4</text>
+  <line x1="707.2" y1="64.0" x2="707.2" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="707.2" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">5</text>
+  <line x1="64.0" y1="386.0" x2="728.0" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="56.0" y="390.0" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">-2.8</text>
+  <line x1="64.0" y1="305.5" x2="728.0" y2="305.5" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="56.0" y="309.5" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">1.5</text>
+  <line x1="64.0" y1="225.0" x2="728.0" y2="225.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="56.0" y="229.0" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">5.8</text>
+  <line x1="64.0" y1="144.5" x2="728.0" y2="144.5" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="56.0" y="148.5" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">10.1</text>
+  <line x1="64.0" y1="64.0" x2="728.0" y2="64.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="56.0" y="68.0" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">14.4</text>
+  <g clip-path="url(#plotClip)">
+    <polyline fill="none" stroke="#34D399" stroke-width="3" stroke-opacity="0.88" points="64.0,73.8 67.7,78.3 71.4,82.7 75.1,87.1 78.8,91.4 82.5,95.7 86.3,100.0 90.0,104.2 93.7,108.4 97.4,112.6 101.1,116.7 104.8,120.8 108.5,124.8 112.2,128.8 115.9,132.8 119.6,136.7 123.4,140.6 127.1,144.4 130.8,148.2 134.5,152.0 138.2,155.7 141.9,159.4 145.6,163.1 149.3,166.7 153.0,170.3 156.7,173.8 160.4,177.4 164.2,180.8 167.9,184.3 171.6,187.6 175.3,191.0 179.0,194.3 182.7,197.6 186.4,200.8 190.1,204.0 193.8,207.2 197.5,210.3 201.3,213.4 205.0,216.4 208.7,219.5 212.4,222.4 216.1,225.4 219.8,228.3 223.5,231.1 227.2,233.9 230.9,236.7 234.6,239.5 238.3,242.2 242.1,244.8 245.8,247.5 249.5,250.1 253.2,252.6 256.9,255.1 260.6,257.6 264.3,260.0 268.0,262.4 271.7,264.8 275.4,267.1 279.2,269.4 282.9,271.7 286.6,273.9 290.3,276.0 294.0,278.2 297.7,280.3 301.4,282.3 305.1,284.3 308.8,286.3 312.5,288.3 316.2,290.2 320.0,292.0 323.7,293.9 327.4,295.7 331.1,297.4 334.8,299.1 338.5,300.8 342.2,302.4 345.9,304.0 349.6,305.6 353.3,307.1 357.1,308.6 360.8,310.0 364.5,311.5 368.2,312.8 371.9,314.2 375.6,315.5 379.3,316.7 383.0,317.9 386.7,319.1 390.4,320.3 394.1,321.4 397.9,322.4 401.6,323.5 405.3,324.4 409.0,325.4 412.7,326.3 416.4,327.2 420.1,328.0 423.8,328.8 427.5,329.6 431.2,330.3 434.9,331.0 438.7,331.6 442.4,332.2 446.1,332.8 449.8,333.3 453.5,333.8 457.2,334.3 460.9,334.7 464.6,335.1 468.3,335.4 472.0,335.7 475.8,336.0 479.5,336.2 483.2,336.4 486.9,336.6 490.6,336.7 494.3,336.8 498.0,336.8 501.7,336.8 505.4,336.8 509.1,336.7 512.8,336.6 516.6,336.4 520.3,336.2 524.0,336.0 527.7,335.7 531.4,335.4 535.1,335.1 538.8,334.7 542.5,334.3 546.2,333.8 549.9,333.3 553.7,332.8 557.4,332.2 561.1,331.6 564.8,330.9 568.5,330.3 572.2,329.5 575.9,328.8 579.6,328.0 583.3,327.1 587.0,326.3 590.7,325.3 594.5,324.4 598.2,323.4 601.9,322.4 605.6,321.3 609.3,320.2 613.0,319.0 616.7,317.9 620.4,316.6 624.1,315.4 627.8,314.1 631.6,312.7 635.3,311.4 639.0,310.0 642.7,308.5 646.4,307.0 650.1,305.5 653.8,303.9 657.5,302.3 661.2,300.7 664.9,299.0 668.6,297.3 672.4,295.5 676.1,293.7 679.8,291.9 683.5,290.0 687.2,288.1 690.9,286.2 694.6,284.2 698.3,282.2 702.0,280.1 705.7,278.0 709.5,275.9 713.2,273.7 716.9,271.5 720.6,269.3 724.3,267.0 728.0,264.6"/>
+    <polygon points="188.5,194.6 196.5,202.6 188.5,210.6 180.5,202.6" fill="#FBBF24"/>
+    <circle cx="292.2" cy="277.2" r="5.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.5"/>
+    <text x="292.2" y="267.2" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">K1</text>
+    <circle cx="396.0" cy="321.9" r="5.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.5"/>
+    <text x="396.0" y="311.9" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">K2</text>
+    <circle cx="499.8" cy="336.8" r="5.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.5"/>
+    <text x="499.8" y="326.8" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">K3</text>
+  </g>
+  <text x="396.0" y="426" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="12">Holder Coordinate (x) — Synthetic Educational Demo</text>
+</svg>

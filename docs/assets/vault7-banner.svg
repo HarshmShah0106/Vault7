@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Vault7 Dynamic Threshold Cryptography Banner">
+  <defs>
+    <radialGradient id="bannerGlowA" cx="15%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#080C14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bannerGlowB" cx="85%" cy="80%" r="65%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#080C14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="260" rx="20" fill="#080C14"/>
+  <rect width="1200" height="260" rx="20" fill="url(#bannerGlowA)"/>
+  <rect width="1200" height="260" rx="20" fill="url(#bannerGlowB)"/>
+  <rect x="1" y="1" width="1198" height="258" rx="19" fill="none" stroke="#94A3B8" stroke-opacity="0.18"/>
+
+  <!-- Subtle decorative mathematical curve on right -->
+  <path d="M 760 195 Q 880 55 980 140 T 1150 65" fill="none" stroke="#818CF8" stroke-opacity="0.35" stroke-width="2.5"/>
+  <path d="M 760 150 Q 880 95 980 140 T 1150 110" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <circle cx="880" cy="110" r="5" fill="#60A5FA"/>
+  <circle cx="980" cy="140" r="5" fill="#60A5FA"/>
+  <circle cx="1065" cy="112" r="5" fill="#60A5FA"/>
+  <polygon points="760,187 767,195 760,203 753,195" fill="#FBBF24"/>
+
+  <!-- Shield Emblem -->
+  <g transform="translate(56, 66)">
+    <rect width="64" height="64" rx="16" fill="#101827" stroke="#818CF8" stroke-opacity="0.45"/>
+    <path d="M32 14 L48 21 V33 C48 43 40 50 32 53 C24 50 16 43 16 33 V21 Z" fill="none" stroke="#818CF8" stroke-width="2.2"/>
+    <circle cx="32" cy="33" r="4.5" fill="#34D399"/>
+  </g>
+
+  <text x="142" y="96" fill="#F1F5F9" font-family="Inter, Segoe UI, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.02em">Vault7</text>
+  <text x="142" y="130" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="400">Dynamic Threshold Cryptographic Master Vault &amp; Shamir Visualizer</text>
+  <text x="56" y="198" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="14">f(x) = S + a1*x + ... + a(k-1)*x^(k-1)   |   2 &lt;= k &lt;= n &lt;= 100   |   GF(p) &amp; Lagrange</text>
+</svg>
