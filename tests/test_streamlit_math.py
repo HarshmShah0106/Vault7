@@ -50,9 +50,18 @@ def test_leakage_free_candidate_polynomials():
     assert len(set(targets)) == 4
 
     for t in targets:
-        assert candidate_polynomial_from_shares(selected, t, 0) == t
+        assert candidate_polynomial_from_shares(selected, t, 0, k=5) == t
         for sx, sy in selected:
-            assert candidate_polynomial_from_shares(selected, t, sx) == sy
+            assert candidate_polynomial_from_shares(selected, t, sx, k=5) == sy
+
+    # Zero-share candidate must have genuine degree k - 1 (non-constant)
+    vals_m0 = [candidate_polynomial_from_shares([], 10, x, k=5, variant_index=0) for x in range(6)]
+    assert len(set(vals_m0)) > 1
+    # 5th finite difference of a degree <= 4 polynomial is identically 0
+    diffs = vals_m0
+    for _ in range(5):
+        diffs = [diffs[i + 1] - diffs[i] for i in range(len(diffs) - 1)]
+    assert all(d == 0 for d in diffs)
 
 
 def test_configurations_and_edge_cases():

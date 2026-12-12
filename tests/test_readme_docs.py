@@ -68,3 +68,18 @@ def test_worked_examples_match_vault7_math() -> None:
     ff = [7, 3, 5, 2, 11]
     ff_pts = [(x, evaluate(ff, x, 17)) for x in range(1, 6)]
     assert reconstruct(ff_pts, 5, 17) == 7
+
+
+def test_readme_has_no_control_characters_and_correct_totals() -> None:
+    text = README.read_text(encoding="utf-8")
+    bad = [(idx, repr(ch)) for idx, ch in enumerate(text) if ord(ch) < 32 and ch not in "\n\r\t"]
+    assert bad == [], f"Unexpected control characters in README.md: {bad[:5]}"
+
+    # Verify LaTeX commands were not mangled and total teams = 210
+    assert "\\frac" in text
+    assert "\\prod" in text
+    assert "\\sum" in text
+    assert "\\cdots" in text
+    assert "\\pmod" in text
+    assert "**210**" in text
+    assert "215" not in text

@@ -113,20 +113,16 @@ def build_polynomial_reconstruction_chart(
     else:
         # Leakage-free candidate generation: uses ONLY selected_points and independent targets
         targets = independent_candidate_targets(selected_points, count=4)
-        curvatures = (-0.18, -0.06, 0.06, 0.18) if k >= 3 else (0, 0, 0, 0)
 
-        for idx, (target, color, curv) in enumerate(
-            zip(targets, CANDIDATE_COLORS, curvatures)
-        ):
-            from fractions import Fraction
-
+        for idx, (target, color) in enumerate(zip(targets, CANDIDATE_COLORS)):
             ys = [
                 float(
                     candidate_polynomial_from_shares(
                         selected_points,
                         target,
                         float(x),
-                        Fraction(str(curv)) if len(selected_points) + 1 < k else Fraction(0),
+                        k=k,
+                        variant_index=idx,
                     )
                 )
                 for x in xs

@@ -182,20 +182,56 @@ def candidate_polynomial_from_shares(
     selected_points: Sequence[Tuple[int, Number]],
     target_s: Number,
     x: Number,
-    extra_curvature: Fraction = Fraction(0),
+    k: Optional[int] = None,
+    variant_index: int = 0,
 ) -> Fraction:
-    """Construct a valid candidate polynomial of degree <= len(selected_points) + 1
-    passing through (0, target_s) and every selected share, using ONLY selected_points
-    (zero knowledge of the hidden original polynomial or secret).
+    """Construct a valid candidate polynomial of degree <= k - 1 passing through
+    (0, target_s) and every selected share, using ONLY selected_points.
+
+    Formula:
+      Q(x) = I_m(x) + x * prod_{i=1..m}(x - x_i) * R(x)
+    where I_m(x) interpolates (0, target_s) and the m selected shares, and
+    R(x) has degree (k - 1) - (m + 1) = k - m - 2 when m <= k - 2, yielding
+    a genuine degree k - 1 polynomial (even when m = 0).
     """
     pts: List[Tuple[Number, Number]] = [(0, Fraction(target_s))] + [
         (int(px), Fraction(py)) for px, py in selected_points
     ]
-    base = Fraction(interpolate(pts, x))
-    if extra_curvature == 0 or not selected_points:
+    x_frac = Fraction(x)
+    base = Fraction(interpolate(pts, x_frac))
+
+    m = len(selected_points)
+    if k is None or m >= k - 1:
         return base
-    vanishing = Fraction(x) * prod(Fraction(x) - int(px) for px, _ in selected_points)
-    return base + extra_curvature * vanishing
+
+    # Vanishing factor V(x) = x * prod(x - x_i) has degree m + 1
+    vanishing = x_frac * prod(x_frac - int(px) for px, _ in selected_points)
+    rem_deg = (k - 1) - (m + 1)
+    if rem_deg < 0:
+        return base
+
+    # Independent bounded R(x) of degree rem_deg with nonzero leading coefficient
+    scales = (Fraction(-1, 6), Fraction(1, 7), Fraction(-1, 8), Fraction(1, 5))
+    lead = scales[variant_index % len(scales)]
+    if rem_deg == 0:
+        r_val = lead
+    else:
+        # Gently damped higher-order R(x) so curves stay visually clear
+        damped_lead = lead / Fraction(2**rem_deg)
+        r_val = damped_lead * (x_frac**rem_deg) + (Fraction(1, 4) if variant_index % 2 == 0 else Fraction(-1, 4))
+    return base + vanishing * r_val
+
+
+def locked_domain(
+    selected_ids: Sequence[int],
+    k: int,
+    n: int,
+) -> Tuple[float, float]:
+    """Compute [x_min, x_max] for locked scenarios using only public (k, n) and selected_ids."""
+    max_id = max(selected_ids) if selected_ids else min(n, k + 1)
+    x_min = -1.0 if k == 3 else -0.6
+    x_max = float(max(min(n, k + 1) + 0.8, max_id + 1.0))
+    return round(x_min, 2), round(min(x_max, float(max(6, n + 1.0))), 2)
 
 
 def adaptive_domain(

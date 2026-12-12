@@ -34,6 +34,7 @@ from vault7_math import (  # noqa: E402
     evaluate,
     independent_candidate_targets,
     interpolate,
+    locked_domain,
     reconstruct,
 )
 
@@ -138,18 +139,23 @@ def render_banner_svg() -> str:
 """
 
 
-def _config_axis_bounds(k: int, n: int) -> Tuple[float, float, float, float]:
-    """Compute a consistent, well-framed coordinate box shared by all cases 0..n of (k, n)."""
-    coeffs = demo(k, n, SYNTHETIC_SECRET)
-    all_ids = list(range(1, n + 1))
-    x_min, x_max = adaptive_domain(all_ids, k, n, coeffs)
+def _unlocked_axis_bounds(
+    coeffs: Sequence[Fraction],
+    selected_pts: Sequence[Tuple[int, Fraction]],
+    rec_s: Fraction,
+    k: int,
+    n: int,
+) -> Tuple[float, float, float, float]:
+    """Compute bounds for unlocked scenarios using reconstructed polynomial & shares."""
+    selected_ids = [x for x, _ in selected_pts]
+    x_min, x_max = adaptive_domain(selected_ids, k, n, coeffs)
     xs = np.linspace(x_min, x_max, 180)
-    y_samples = [float(evaluate(coeffs, float(x))) for x in xs]
-    y_samples.extend(float(evaluate(coeffs, x)) for x in all_ids)
-    y_samples.extend([-2.0, float(SYNTHETIC_SECRET), 16.0])
-    lo = min(y_samples)
-    hi = max(y_samples)
-    span = max(12.0, hi - lo)
+    basis = selected_pts[:k]
+    y_samples = [float(interpolate(basis, float(x))) for x in xs]
+    y_samples.extend(float(y) for _, y in selected_pts)
+    y_samples.append(float(rec_s))
+    lo, hi = min(y_samples), max(y_samples)
+    span = max(10.0, hi - lo)
     return x_min, x_max, lo - span * 0.18, hi + span * 0.18
 
 
@@ -168,8 +174,6 @@ def generate_scenario_svg(
     coeffs = demo(k, n, SYNTHETIC_SECRET)
     selected_ids = list(range(1, m + 1))
     selected_pts = [(x, evaluate(coeffs, x)) for x in selected_ids]
-    x_min, x_max, y_min, y_max = _config_axis_bounds(k, n)
-    xs = np.linspace(x_min, x_max, 260)
 
     ready = m >= k
     curves: List[Tuple[str, str, List[float], bool]] = []
@@ -178,18 +182,39 @@ def generate_scenario_svg(
     if ready:
         basis = selected_pts[:k]
         rec_s = reconstruct(selected_pts, k)
+        x_min, x_max, y_min, y_max = _unlocked_axis_bounds(
+            coeffs, selected_pts, rec_s, k, n
+        )
+        xs = np.linspace(x_min, x_max, 260)
         ys = [float(interpolate(basis, float(x))) for x in xs]
         curves.append((f"Reconstructed polynomial (S = {float(rec_s):g})", "#34D399", ys, False))
     else:
+        # Locked: compute domain & Y bounds ONLY from public (k, n), selected shares, and candidates
+        x_min, x_max = locked_domain(selected_ids, k, n)
+        xs = np.linspace(x_min, x_max, 260)
         candidate_targets = independent_candidate_targets(selected_pts, count=4)
-        curvatures = (-0.16, -0.05, 0.05, 0.16) if k >= 3 else (0, 0, 0, 0)
-        for target, color, curv in zip(candidate_targets, CANDIDATE_COLORS, curvatures):
-            extra = Fraction(str(curv)) if m + 1 < k else Fraction(0)
+        y_pool: List[float] = [float(y) for _, y in selected_pts] + [
+            float(t) for t in candidate_targets
+        ]
+        for idx, (target, color) in enumerate(zip(candidate_targets, CANDIDATE_COLORS)):
             ys = [
-                float(candidate_polynomial_from_shares(selected_pts, target, float(x), extra))
+                float(
+                    candidate_polynomial_from_shares(
+                        selected_pts, target, float(x), k=k, variant_index=idx
+                    )
+                )
                 for x in xs
             ]
+            y_pool.extend(ys)
             curves.append((f"Candidate S = {float(target):g}", color, ys, True))
+
+        lo, hi = float(np.percentile(y_pool, 6)), float(np.percentile(y_pool, 94))
+        must_include = [float(y) for _, y in selected_pts] + [float(t) for t in candidate_targets]
+        if must_include:
+            lo = min(lo, min(must_include))
+            hi = max(hi, max(must_include))
+        span = max(12.0, hi - lo)
+        y_min, y_max = lo - span * 0.20, hi + span * 0.20
 
     status_color = "#34D399" if ready else "#FBBF24"
     status_bg = "rgba(52, 211, 153, 0.12)" if ready else "rgba(251, 191, 36, 0.12)"
@@ -366,6 +391,16 @@ def render_analytical_svgs() -> Dict[Path, str]:
     )
     xs = np.linspace(-0.8, 6.2, 220)
     x_min, x_max, y_min, y_max = -0.8, 6.2, -4.0, 16.0
+    for gx in range(0, 7):
+        px = _map_x(gx, x_min, x_max, left, pw)
+        out.append(f'  <line x1="{px:.1f}" y1="{top}" x2="{px:.1f}" y2="{top + ph}" stroke="#94A3B8" stroke-opacity="{"0.35" if gx == 0 else "0.10"}"/>')
+        out.append(f'  <text x="{px:.1f}" y="{top + ph + 20}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">{gx}</text>')
+    for gy in [-4, 0, 4, 8, 12, 16]:
+        py = _map_y(gy, y_min, y_max, top, ph)
+        out.append(f'  <line x1="{left}" y1="{py:.1f}" x2="{left + pw}" y2="{py:.1f}" stroke="#94A3B8" stroke-opacity="0.10"/>')
+        out.append(f'  <text x="{left - 10}" y="{py + 4:.1f}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">{gy}</text>')
+    out.append(f'  <text x="{left + pw / 2:.1f}" y="{top + ph + 46}" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="13">Coordinate (x)</text>')
+    out.append(f'  <text x="26" y="{top + ph / 2:.1f}" text-anchor="middle" transform="rotate(-90 26 {top + ph / 2:.1f})" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="13">f(x)</text>')
     deg_styles = [
         (2, "k=2 Linear (deg 1)", "#38BDF8"),
         (3, "k=3 Quadratic (deg 2)", "#818CF8"),
@@ -466,6 +501,14 @@ def render_analytical_svgs() -> Dict[Path, str]:
         f'  <rect x="{left}" y="{top}" width="{pw}" height="{ph}" rx="8" fill="#101827" '
         f'fill-opacity="0.65" stroke="#94A3B8" stroke-opacity="0.14"/>'
     )
+    for gx in range(0, 8):
+        px = _map_x(gx, -0.5, 8.0, left, pw)
+        out.append(f'  <line x1="{px:.1f}" y1="{top}" x2="{px:.1f}" y2="{top + ph}" stroke="#94A3B8" stroke-opacity="{"0.35" if gx == 0 else "0.10"}"/>')
+        out.append(f'  <text x="{px:.1f}" y="{top + ph + 18}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">{gx}</text>')
+    for gy in [0, 4, 8, 12, 16]:
+        py = _map_y(gy, -1.0, 17.5, top, ph)
+        out.append(f'  <line x1="{left}" y1="{py:.1f}" x2="{left + pw}" y2="{py:.1f}" stroke="#94A3B8" stroke-opacity="0.10"/>')
+        out.append(f'  <text x="{left - 8}" y="{py + 4:.1f}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">{gy}</text>')
     for x in range(1, 8):
         y_val = int(evaluate(ff_c, x, p))
         px = _map_x(x, -0.5, 8.0, left, pw)
