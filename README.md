@@ -30,21 +30,20 @@ Vault7 is an interactive educational cryptography platform built with **Python**
 6. [Mathematical Foundations](#mathematical-foundations)
 7. [Understanding Polynomial Degrees](#understanding-polynomial-degrees)
 8. [Complete Threshold Configuration Matrix](#complete-threshold-configuration-matrix)
-9. [Interactive Application Workflow](#interactive-application-workflow)
-10. [Every Threshold Scenario with Graphs](#every-threshold-scenario-with-graphs)
-11. [Detailed 5-of-7 Case Study](#detailed-5-of-7-case-study)
-12. [Lagrange Interpolation](#lagrange-interpolation)
-13. [Finite-Field Cryptography](#finite-field-cryptography)
-14. [Security Guarantees and Limitations](#security-guarantees-and-limitations)
-15. [Fault Tolerance and Redundancy](#fault-tolerance-and-redundancy)
-16. [System Architecture](#system-architecture)
-17. [Technology Stack](#technology-stack)
-18. [Application Screenshots](#application-screenshots)
-19. [Project Directory Structure](#project-directory-structure)
-20. [Installation and Execution](#installation-and-execution)
-21. [Testing](#testing)
-22. [Future Development Roadmap](#future-development-roadmap)
-23. [References](#references)
+9. [Detailed 5-of-7 Case Study (Expanded)](#detailed-5-of-7-case-study)
+10. [All Other Threshold Scenarios (17 Expandable Configs / 110 Total SVGs)](#all-other-threshold-scenarios)
+11. [Lagrange Interpolation](#lagrange-interpolation)
+12. [Finite-Field Cryptography](#finite-field-cryptography)
+13. [Security Guarantees and Limitations](#security-guarantees-and-limitations)
+14. [Fault Tolerance and Redundancy](#fault-tolerance-and-redundancy)
+15. [System Architecture](#system-architecture)
+16. [Technology Stack](#technology-stack)
+17. [Application Screenshots](#application-screenshots)
+18. [Project Directory Structure](#project-directory-structure)
+19. [Installation and Execution](#installation-and-execution)
+20. [Testing](#testing)
+21. [Future Development Roadmap](#future-development-roadmap)
+22. [References](#references)
 
 ---
 
@@ -60,8 +59,6 @@ Vault7 turns abstract threshold cryptography into a visual, verifiable experienc
 
 ## Problem Statement
 
-Traditional secret management faces a fundamental tension between **confidentiality** and **availability**:
-
 | Approach | Confidentiality Risk | Availability Risk |
 |---|---|---|
 | **Single Master Key** | One compromised holder leaks the entire secret | One lost key permanently locks the vault |
@@ -73,7 +70,7 @@ Traditional secret management faces a fundamental tension between **confidential
 
 ## Real-World Applications
 
-- **Root Certificate Authority (CA) Key Ceremonies**: Requiring a quorum of security officers to sign root certificates.
+- **Root Certificate Authority (CA) Key Ceremonies**: Quorum signing for root certificates.
 - **Corporate Treasury & Multi-Custodian Governance**: Preventing unilateral fund movement while surviving executive unavailability.
 - **Disaster Recovery & Cold-Storage Backups**: Distributing backup decryption keys across geographic regions or legal trustees.
 - **Hardware Security Module (HSM) Master Key Recovery**: Splitting HSM initialization secrets among trusted custodians.
@@ -83,10 +80,10 @@ Traditional secret management faces a fundamental tension between **confidential
 ## Key Features
 
 - **Dynamic `(k, n)` Configuration (`2 <= k <= n <= 100`)**: Instant adjustment of total holders `n`, required threshold `k`, and polynomial degree `k - 1`.
-- **Leakage-Free Ambiguity Visualization**: When fewer than `k` shares are selected, candidate polynomials are constructed solely from the selected shares and independent intercepts—never leaking the hidden secret through symmetric offsets.
-- **Genuine Lagrange Reconstruction**: When `k` or more shares are selected, `vault7_math.py` reconstructs `f(0)` directly from the selected coordinates and verifies extra shares for consistency.
+- **Leakage-Free Ambiguity Visualization**: Candidate polynomials are constructed solely from the selected shares and independent intercepts—never leaking the hidden secret through symmetric offsets.
+- **Genuine Lagrange Reconstruction**: `vault7_math.py` reconstructs `f(0)` directly from selected coordinates and verifies extra shares for consistency.
 - **Exact Finite-Field `GF(p)` Mode**: Discrete modular arithmetic over primes `p > n`, automatically engaged for high-degree configurations (`k > 9`).
-- **Minimalist Glassmorphism Interface**: Centralized CSS design system (`assets/styles.css`) with configurable glass opacity, blur, border visibility, ambient lighting, and reduced-motion support.
+- **110 Independent Scenario Graphs**: One dedicated `1200 × 720` SVG per `(k, n, m)` scenario.
 
 ---
 
@@ -110,41 +107,19 @@ flowchart LR
 
 ## Mathematical Foundations
 
-### Beginner-Friendly Glossary
-
 | Concept | Everyday Intuition | Technical Definition |
 |---|---|---|
-| **Secret (`S`)** | The master combination you want to protect | Element `S = f(0)` encoded as the constant term |
-| **Key Holder (`K_i`)** | One trusted custodian holding a piece | Participant assigned a unique nonzero index `x_i` |
-| **Share `(x_i, y_i)`** | One point on a hidden curve | Coordinate pair where `y_i = f(x_i)` |
-| **Total Holders (`n`)** | Total number of people with shares | Number of distinct nonzero evaluations distributed |
-| **Threshold (`k`)** | Minimum people needed to unlock | Minimum points required to uniquely interpolate `f(x)` |
-| **Polynomial `f(x)`** | A smooth mathematical curve | `f(x) = S + a_1 x + a_2 x^2 + ... + a_{k-1} x^{k-1}` |
-| **Polynomial Degree** | How many bends the curve can have | Highest exponent of `x`, at most `k - 1` |
-| **Interpolation** | Drawing the unique curve through known points | Solving for `f(x)` from `k` distinct `(x_i, y_i)` pairs |
-| **Finite Field `GF(p)`** | Clock-face arithmetic wrapping around prime `p` | Integers `{0, 1, ..., p - 1}` with exact `+`, `-`, `*`, `/` |
-| **Modular Arithmetic** | Remainder after dividing by `p` | `a mod p`; division uses modular inverse `b^{-1} mod p` |
-| **Information-Theoretic Security** | Even infinite computing power cannot guess `S` | Every `S' in GF(p)` has `p^{k-m-1}` compatible curves for `m < k` |
-
-### Core Polynomial Equation
+| **Secret (`S`)** | Master combination to protect | Constant term `S = f(0)` |
+| **Key Holder (`K_i`)** | Trusted custodian | Participant assigned unique nonzero `x_i` |
+| **Share `(x_i, y_i)`** | One point on a hidden curve | Coordinate pair `y_i = f(x_i)` |
+| **Total Holders (`n`)** | Total custodians | Number of distinct nonzero shares |
+| **Threshold (`k`)** | Minimum people to unlock | Minimum points to interpolate `f(x)` |
+| **Polynomial Degree** | Curve complexity | At most `k - 1` |
+| **Finite Field `GF(p)`** | Clock-face arithmetic mod prime `p` | Exact arithmetic over `{0, ..., p - 1}` |
 
 $$
-f(x) = S + a_1x + a_2x^2 + \cdots + a_{k-1}x^{k-1}
+f(x) = S + a_1x + a_2x^2 + \cdots + a_{k-1}x^{k-1}, \qquad S = f(0)
 $$
-
-Evaluating at $x = 0$ eliminates every non-constant term:
-
-$$
-S = f(0)
-$$
-
-Each key holder $i \in \{1, \dots, n\}$ receives a distinct nonzero coordinate and evaluation:
-
-$$
-(x_i, f(x_i))
-$$
-
-By the **Polynomial Uniqueness Theorem**, two distinct polynomials of degree at most $k - 1$ over a field can agree at most at $k - 1$ points. Therefore, **$k$ distinct consistent points uniquely determine $f(x)$**, whereas **$k - 1$ or fewer points leave $f(0)$ undetermined**.
 
 ---
 
@@ -159,13 +134,11 @@ By the **Polynomial Uniqueness Theorem**, two distinct polynomials of degree at 
 
 ![Polynomial Degree Comparison](docs/graphs/polynomial-degrees.svg)
 
-> **Note on Random Finite-Field Coefficients:** In real finite-field Shamir Secret Sharing, non-constant coefficients are sampled uniformly at random from `GF(p)`, which means the leading coefficient $a_{k-1}$ can occasionally be `0` (so the polynomial degree is **at most** $k - 1$). That does not weaken security or lower the threshold `k`.
-
 ---
 
 ## Complete Threshold Configuration Matrix
 
-All **18 valid configurations** where $2 \le n \le 7$ and $2 \le k \le \min(n, 5)$ span **110 distinct share-count scenarios** ($m = 0 \dots n$):
+**Clickable Configuration Index:** [2-of-2](#config-2-of-2) · [2-of-3](#config-2-of-3) · [3-of-3](#config-3-of-3) · [2-of-4](#config-2-of-4) · [3-of-4](#config-3-of-4) · [4-of-4](#config-4-of-4) · [2-of-5](#config-2-of-5) · [3-of-5](#config-3-of-5) · [4-of-5](#config-4-of-5) · [5-of-5](#config-5-of-5) · [2-of-6](#config-2-of-6) · [3-of-6](#config-3-of-6) · [4-of-6](#config-4-of-6) · [5-of-6](#config-5-of-6) · [2-of-7](#config-2-of-7) · [3-of-7](#config-3-of-7) · [4-of-7](#config-4-of-7) · [5-of-7](#config-5-of-7)
 
 ![Valid Threshold Configuration Heatmap](docs/graphs/threshold-heatmap.svg)
 
@@ -193,469 +166,9 @@ All **18 valid configurations** where $2 \le n \le 7$ and $2 \le k \le \min(n, 5
 
 ---
 
-## Interactive Application Workflow
-
-1. **Overview**: View current `(k, n)` quorum summary, threshold progression bar, and open the Shamir Visualizer.
-2. **Shamir Visualizer**: Adjust `n` (`2..100`) and `k` (`2..n`), switch between **Continuous graph** and **Exact finite field**, click key-holder tiles (`K1..Kn`) or use quick actions (`Select k-1 keys`, `Select k keys`, `Reset`, `Generate new secret`).
-3. **Key Holders**: Filter, paginate, and toggle individual holder participation (unselected share values remain hidden).
-4. **Master Vault**: Inspect synchronized simulated lock state and threshold progress.
-5. **Settings**: Customize glass opacity, blur, border opacity, ambient lighting, reduced motion, and Beginner/Technical explanations.
-
----
-
-## Every Threshold Scenario with Graphs
-
-Expand any configuration below to inspect its polynomial equation, synthetic shares, fault tolerance, subset counts $\binom{n}{m}$, and all **110 individual SVG scenario graphs**:
-
-<details>
-<summary><strong>2-of-2</strong> — Linear (max degree 1, fault tolerance T = 0, unlocking teams C(2,2) = 1)</summary>
-
-- **Total key holders (n):** 2
-- **Required threshold (k):** 2
-- **Maximum polynomial degree (k − 1):** 1 (Linear)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 + 3/2x
-- **Example shares:** K1=(1, 17/2), K2=(2, 10)
-- **Fault tolerance (T = n − k):** 0 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![2-of-2 Overview](docs/graphs/configurations/2-of-2/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 2 | Locked | No shares provided; 2 independent points required. | ![2-of-2 Case 0](docs/graphs/configurations/2-of-2/case-0.svg) |
-| 1 | 2 | 1 | Locked | Degree 1 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![2-of-2 Case 1](docs/graphs/configurations/2-of-2/case-1.svg) |
-| 2 | 1 | 0 | Unlocked | Exact threshold met; 2 distinct points uniquely determine f(x) via Lagrange interpolation. | ![2-of-2 Case 2](docs/graphs/configurations/2-of-2/case-2.svg) |
-
-</details>
-
-<details>
-<summary><strong>2-of-3</strong> — Linear (max degree 1, fault tolerance T = 1, unlocking teams C(3,2) = 3)</summary>
-
-- **Total key holders (n):** 3
-- **Required threshold (k):** 2
-- **Maximum polynomial degree (k − 1):** 1 (Linear)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 + 3/2x
-- **Example shares:** K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2)
-- **Fault tolerance (T = n − k):** 1 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![2-of-3 Overview](docs/graphs/configurations/2-of-3/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 2 | Locked | No shares provided; 2 independent points required. | ![2-of-3 Case 0](docs/graphs/configurations/2-of-3/case-0.svg) |
-| 1 | 3 | 1 | Locked | Degree 1 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![2-of-3 Case 1](docs/graphs/configurations/2-of-3/case-1.svg) |
-| 2 | 3 | 0 | Unlocked | Exact threshold met; 2 distinct points uniquely determine f(x) via Lagrange interpolation. | ![2-of-3 Case 2](docs/graphs/configurations/2-of-3/case-2.svg) |
-| 3 | 1 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![2-of-3 Case 3](docs/graphs/configurations/2-of-3/case-3.svg) |
-
-</details>
-
-<details>
-<summary><strong>3-of-3</strong> — Quadratic (max degree 2, fault tolerance T = 0, unlocking teams C(3,3) = 1)</summary>
-
-- **Total key holders (n):** 3
-- **Required threshold (k):** 3
-- **Maximum polynomial degree (k − 1):** 2 (Quadratic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 - 12/5x + 4/5x^2
-- **Example shares:** K1=(1, 27/5), K2=(2, 27/5), K3=(3, 7)
-- **Fault tolerance (T = n − k):** 0 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![3-of-3 Overview](docs/graphs/configurations/3-of-3/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 3 | Locked | No shares provided; 3 independent points required. | ![3-of-3 Case 0](docs/graphs/configurations/3-of-3/case-0.svg) |
-| 1 | 3 | 2 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![3-of-3 Case 1](docs/graphs/configurations/3-of-3/case-1.svg) |
-| 2 | 3 | 1 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![3-of-3 Case 2](docs/graphs/configurations/3-of-3/case-2.svg) |
-| 3 | 1 | 0 | Unlocked | Exact threshold met; 3 distinct points uniquely determine f(x) via Lagrange interpolation. | ![3-of-3 Case 3](docs/graphs/configurations/3-of-3/case-3.svg) |
-
-</details>
-
-<details>
-<summary><strong>2-of-4</strong> — Linear (max degree 1, fault tolerance T = 2, unlocking teams C(4,2) = 6)</summary>
-
-- **Total key holders (n):** 4
-- **Required threshold (k):** 2
-- **Maximum polynomial degree (k − 1):** 1 (Linear)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 + 3/2x
-- **Example shares:** K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2), K4=(4, 13)
-- **Fault tolerance (T = n − k):** 2 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![2-of-4 Overview](docs/graphs/configurations/2-of-4/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 2 | Locked | No shares provided; 2 independent points required. | ![2-of-4 Case 0](docs/graphs/configurations/2-of-4/case-0.svg) |
-| 1 | 4 | 1 | Locked | Degree 1 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![2-of-4 Case 1](docs/graphs/configurations/2-of-4/case-1.svg) |
-| 2 | 6 | 0 | Unlocked | Exact threshold met; 2 distinct points uniquely determine f(x) via Lagrange interpolation. | ![2-of-4 Case 2](docs/graphs/configurations/2-of-4/case-2.svg) |
-| 3 | 4 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![2-of-4 Case 3](docs/graphs/configurations/2-of-4/case-3.svg) |
-| 4 | 1 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![2-of-4 Case 4](docs/graphs/configurations/2-of-4/case-4.svg) |
-
-</details>
-
-<details>
-<summary><strong>3-of-4</strong> — Quadratic (max degree 2, fault tolerance T = 1, unlocking teams C(4,3) = 4)</summary>
-
-- **Total key holders (n):** 4
-- **Required threshold (k):** 3
-- **Maximum polynomial degree (k − 1):** 2 (Quadratic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 - 16/5x + 4/5x^2
-- **Example shares:** K1=(1, 23/5), K2=(2, 19/5), K3=(3, 23/5), K4=(4, 7)
-- **Fault tolerance (T = n − k):** 1 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![3-of-4 Overview](docs/graphs/configurations/3-of-4/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 3 | Locked | No shares provided; 3 independent points required. | ![3-of-4 Case 0](docs/graphs/configurations/3-of-4/case-0.svg) |
-| 1 | 4 | 2 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![3-of-4 Case 1](docs/graphs/configurations/3-of-4/case-1.svg) |
-| 2 | 6 | 1 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![3-of-4 Case 2](docs/graphs/configurations/3-of-4/case-2.svg) |
-| 3 | 4 | 0 | Unlocked | Exact threshold met; 3 distinct points uniquely determine f(x) via Lagrange interpolation. | ![3-of-4 Case 3](docs/graphs/configurations/3-of-4/case-3.svg) |
-| 4 | 1 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![3-of-4 Case 4](docs/graphs/configurations/3-of-4/case-4.svg) |
-
-</details>
-
-<details>
-<summary><strong>4-of-4</strong> — Cubic (max degree 3, fault tolerance T = 0, unlocking teams C(4,4) = 1)</summary>
-
-- **Total key holders (n):** 4
-- **Required threshold (k):** 4
-- **Maximum polynomial degree (k − 1):** 3 (Cubic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 - 9/2x + 21/10x^2 - 1/4x^3
-- **Example shares:** K1=(1, 87/20), K2=(2, 22/5), K3=(3, 113/20), K4=(4, 33/5)
-- **Fault tolerance (T = n − k):** 0 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![4-of-4 Overview](docs/graphs/configurations/4-of-4/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 4 | Locked | No shares provided; 4 independent points required. | ![4-of-4 Case 0](docs/graphs/configurations/4-of-4/case-0.svg) |
-| 1 | 4 | 3 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![4-of-4 Case 1](docs/graphs/configurations/4-of-4/case-1.svg) |
-| 2 | 6 | 2 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![4-of-4 Case 2](docs/graphs/configurations/4-of-4/case-2.svg) |
-| 3 | 4 | 1 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 3 point(s) with different secrets. | ![4-of-4 Case 3](docs/graphs/configurations/4-of-4/case-3.svg) |
-| 4 | 1 | 0 | Unlocked | Exact threshold met; 4 distinct points uniquely determine f(x) via Lagrange interpolation. | ![4-of-4 Case 4](docs/graphs/configurations/4-of-4/case-4.svg) |
-
-</details>
-
-<details>
-<summary><strong>2-of-5</strong> — Linear (max degree 1, fault tolerance T = 3, unlocking teams C(5,2) = 10)</summary>
-
-- **Total key holders (n):** 5
-- **Required threshold (k):** 2
-- **Maximum polynomial degree (k − 1):** 1 (Linear)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 + 3/2x
-- **Example shares:** K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2), K4=(4, 13), K5=(5, 29/2)
-- **Fault tolerance (T = n − k):** 3 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![2-of-5 Overview](docs/graphs/configurations/2-of-5/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 2 | Locked | No shares provided; 2 independent points required. | ![2-of-5 Case 0](docs/graphs/configurations/2-of-5/case-0.svg) |
-| 1 | 5 | 1 | Locked | Degree 1 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![2-of-5 Case 1](docs/graphs/configurations/2-of-5/case-1.svg) |
-| 2 | 10 | 0 | Unlocked | Exact threshold met; 2 distinct points uniquely determine f(x) via Lagrange interpolation. | ![2-of-5 Case 2](docs/graphs/configurations/2-of-5/case-2.svg) |
-| 3 | 10 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![2-of-5 Case 3](docs/graphs/configurations/2-of-5/case-3.svg) |
-| 4 | 5 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![2-of-5 Case 4](docs/graphs/configurations/2-of-5/case-4.svg) |
-| 5 | 1 | 0 | Unlocked | Threshold already satisfied; 3 extra share(s) checked for consistency. | ![2-of-5 Case 5](docs/graphs/configurations/2-of-5/case-5.svg) |
-
-</details>
-
-<details>
-<summary><strong>3-of-5</strong> — Quadratic (max degree 2, fault tolerance T = 2, unlocking teams C(5,3) = 10)</summary>
-
-- **Total key holders (n):** 5
-- **Required threshold (k):** 3
-- **Maximum polynomial degree (k − 1):** 2 (Quadratic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 - 4x + 4/5x^2
-- **Example shares:** K1=(1, 19/5), K2=(2, 11/5), K3=(3, 11/5), K4=(4, 19/5), K5=(5, 7)
-- **Fault tolerance (T = n − k):** 2 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![3-of-5 Overview](docs/graphs/configurations/3-of-5/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 3 | Locked | No shares provided; 3 independent points required. | ![3-of-5 Case 0](docs/graphs/configurations/3-of-5/case-0.svg) |
-| 1 | 5 | 2 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![3-of-5 Case 1](docs/graphs/configurations/3-of-5/case-1.svg) |
-| 2 | 10 | 1 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![3-of-5 Case 2](docs/graphs/configurations/3-of-5/case-2.svg) |
-| 3 | 10 | 0 | Unlocked | Exact threshold met; 3 distinct points uniquely determine f(x) via Lagrange interpolation. | ![3-of-5 Case 3](docs/graphs/configurations/3-of-5/case-3.svg) |
-| 4 | 5 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![3-of-5 Case 4](docs/graphs/configurations/3-of-5/case-4.svg) |
-| 5 | 1 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![3-of-5 Case 5](docs/graphs/configurations/3-of-5/case-5.svg) |
-
-</details>
-
-<details>
-<summary><strong>4-of-5</strong> — Cubic (max degree 3, fault tolerance T = 1, unlocking teams C(5,4) = 5)</summary>
-
-- **Total key holders (n):** 5
-- **Required threshold (k):** 4
-- **Maximum polynomial degree (k − 1):** 3 (Cubic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 - 9/2x + 21/10x^2 - 1/4x^3
-- **Example shares:** K1=(1, 87/20), K2=(2, 22/5), K3=(3, 113/20), K4=(4, 33/5), K5=(5, 23/4)
-- **Fault tolerance (T = n − k):** 1 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![4-of-5 Overview](docs/graphs/configurations/4-of-5/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 4 | Locked | No shares provided; 4 independent points required. | ![4-of-5 Case 0](docs/graphs/configurations/4-of-5/case-0.svg) |
-| 1 | 5 | 3 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![4-of-5 Case 1](docs/graphs/configurations/4-of-5/case-1.svg) |
-| 2 | 10 | 2 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![4-of-5 Case 2](docs/graphs/configurations/4-of-5/case-2.svg) |
-| 3 | 10 | 1 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 3 point(s) with different secrets. | ![4-of-5 Case 3](docs/graphs/configurations/4-of-5/case-3.svg) |
-| 4 | 5 | 0 | Unlocked | Exact threshold met; 4 distinct points uniquely determine f(x) via Lagrange interpolation. | ![4-of-5 Case 4](docs/graphs/configurations/4-of-5/case-4.svg) |
-| 5 | 1 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![4-of-5 Case 5](docs/graphs/configurations/4-of-5/case-5.svg) |
-
-</details>
-
-<details>
-<summary><strong>5-of-5</strong> — Quartic (max degree 4, fault tolerance T = 0, unlocking teams C(5,5) = 1)</summary>
-
-- **Total key holders (n):** 5
-- **Required threshold (k):** 5
-- **Maximum polynomial degree (k − 1):** 4 (Quartic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 + 6/5x - 11/20x^2 + 7/50x^3 - 3/200x^4
-- **Example shares:** K1=(1, 311/40), K2=(2, 202/25), K3=(3, 1643/200), K4=(4, 203/25), K5=(5, 59/8)
-- **Fault tolerance (T = n − k):** 0 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![5-of-5 Overview](docs/graphs/configurations/5-of-5/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 5 | Locked | No shares provided; 5 independent points required. | ![5-of-5 Case 0](docs/graphs/configurations/5-of-5/case-0.svg) |
-| 1 | 5 | 4 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![5-of-5 Case 1](docs/graphs/configurations/5-of-5/case-1.svg) |
-| 2 | 10 | 3 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![5-of-5 Case 2](docs/graphs/configurations/5-of-5/case-2.svg) |
-| 3 | 10 | 2 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 3 point(s) with different secrets. | ![5-of-5 Case 3](docs/graphs/configurations/5-of-5/case-3.svg) |
-| 4 | 5 | 1 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 4 point(s) with different secrets. | ![5-of-5 Case 4](docs/graphs/configurations/5-of-5/case-4.svg) |
-| 5 | 1 | 0 | Unlocked | Exact threshold met; 5 distinct points uniquely determine f(x) via Lagrange interpolation. | ![5-of-5 Case 5](docs/graphs/configurations/5-of-5/case-5.svg) |
-
-</details>
-
-<details>
-<summary><strong>2-of-6</strong> — Linear (max degree 1, fault tolerance T = 4, unlocking teams C(6,2) = 15)</summary>
-
-- **Total key holders (n):** 6
-- **Required threshold (k):** 2
-- **Maximum polynomial degree (k − 1):** 1 (Linear)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 + 3/2x
-- **Example shares:** K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2), K4=(4, 13), K5=(5, 29/2), K6=(6, 16)
-- **Fault tolerance (T = n − k):** 4 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![2-of-6 Overview](docs/graphs/configurations/2-of-6/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 2 | Locked | No shares provided; 2 independent points required. | ![2-of-6 Case 0](docs/graphs/configurations/2-of-6/case-0.svg) |
-| 1 | 6 | 1 | Locked | Degree 1 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![2-of-6 Case 1](docs/graphs/configurations/2-of-6/case-1.svg) |
-| 2 | 15 | 0 | Unlocked | Exact threshold met; 2 distinct points uniquely determine f(x) via Lagrange interpolation. | ![2-of-6 Case 2](docs/graphs/configurations/2-of-6/case-2.svg) |
-| 3 | 20 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![2-of-6 Case 3](docs/graphs/configurations/2-of-6/case-3.svg) |
-| 4 | 15 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![2-of-6 Case 4](docs/graphs/configurations/2-of-6/case-4.svg) |
-| 5 | 6 | 0 | Unlocked | Threshold already satisfied; 3 extra share(s) checked for consistency. | ![2-of-6 Case 5](docs/graphs/configurations/2-of-6/case-5.svg) |
-| 6 | 1 | 0 | Unlocked | Threshold already satisfied; 4 extra share(s) checked for consistency. | ![2-of-6 Case 6](docs/graphs/configurations/2-of-6/case-6.svg) |
-
-</details>
-
-<details>
-<summary><strong>3-of-6</strong> — Quadratic (max degree 2, fault tolerance T = 3, unlocking teams C(6,3) = 20)</summary>
-
-- **Total key holders (n):** 6
-- **Required threshold (k):** 3
-- **Maximum polynomial degree (k − 1):** 2 (Quadratic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 - 24/5x + 4/5x^2
-- **Example shares:** K1=(1, 3), K2=(2, 3/5), K3=(3, -1/5), K4=(4, 3/5), K5=(5, 3), K6=(6, 7)
-- **Fault tolerance (T = n − k):** 3 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![3-of-6 Overview](docs/graphs/configurations/3-of-6/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 3 | Locked | No shares provided; 3 independent points required. | ![3-of-6 Case 0](docs/graphs/configurations/3-of-6/case-0.svg) |
-| 1 | 6 | 2 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![3-of-6 Case 1](docs/graphs/configurations/3-of-6/case-1.svg) |
-| 2 | 15 | 1 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![3-of-6 Case 2](docs/graphs/configurations/3-of-6/case-2.svg) |
-| 3 | 20 | 0 | Unlocked | Exact threshold met; 3 distinct points uniquely determine f(x) via Lagrange interpolation. | ![3-of-6 Case 3](docs/graphs/configurations/3-of-6/case-3.svg) |
-| 4 | 15 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![3-of-6 Case 4](docs/graphs/configurations/3-of-6/case-4.svg) |
-| 5 | 6 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![3-of-6 Case 5](docs/graphs/configurations/3-of-6/case-5.svg) |
-| 6 | 1 | 0 | Unlocked | Threshold already satisfied; 3 extra share(s) checked for consistency. | ![3-of-6 Case 6](docs/graphs/configurations/3-of-6/case-6.svg) |
-
-</details>
-
-<details>
-<summary><strong>4-of-6</strong> — Cubic (max degree 3, fault tolerance T = 2, unlocking teams C(6,4) = 15)</summary>
-
-- **Total key holders (n):** 6
-- **Required threshold (k):** 4
-- **Maximum polynomial degree (k − 1):** 3 (Cubic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 - 9/2x + 21/10x^2 - 1/4x^3
-- **Example shares:** K1=(1, 87/20), K2=(2, 22/5), K3=(3, 113/20), K4=(4, 33/5), K5=(5, 23/4), K6=(6, 8/5)
-- **Fault tolerance (T = n − k):** 2 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![4-of-6 Overview](docs/graphs/configurations/4-of-6/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 4 | Locked | No shares provided; 4 independent points required. | ![4-of-6 Case 0](docs/graphs/configurations/4-of-6/case-0.svg) |
-| 1 | 6 | 3 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![4-of-6 Case 1](docs/graphs/configurations/4-of-6/case-1.svg) |
-| 2 | 15 | 2 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![4-of-6 Case 2](docs/graphs/configurations/4-of-6/case-2.svg) |
-| 3 | 20 | 1 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 3 point(s) with different secrets. | ![4-of-6 Case 3](docs/graphs/configurations/4-of-6/case-3.svg) |
-| 4 | 15 | 0 | Unlocked | Exact threshold met; 4 distinct points uniquely determine f(x) via Lagrange interpolation. | ![4-of-6 Case 4](docs/graphs/configurations/4-of-6/case-4.svg) |
-| 5 | 6 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![4-of-6 Case 5](docs/graphs/configurations/4-of-6/case-5.svg) |
-| 6 | 1 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![4-of-6 Case 6](docs/graphs/configurations/4-of-6/case-6.svg) |
-
-</details>
-
-<details>
-<summary><strong>5-of-6</strong> — Quartic (max degree 4, fault tolerance T = 1, unlocking teams C(6,5) = 6)</summary>
-
-- **Total key holders (n):** 6
-- **Required threshold (k):** 5
-- **Maximum polynomial degree (k − 1):** 4 (Quartic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 + 6/5x - 11/20x^2 + 7/50x^3 - 3/200x^4
-- **Example shares:** K1=(1, 311/40), K2=(2, 202/25), K3=(3, 1643/200), K4=(4, 203/25), K5=(5, 59/8), K6=(6, 26/5)
-- **Fault tolerance (T = n − k):** 1 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![5-of-6 Overview](docs/graphs/configurations/5-of-6/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 5 | Locked | No shares provided; 5 independent points required. | ![5-of-6 Case 0](docs/graphs/configurations/5-of-6/case-0.svg) |
-| 1 | 6 | 4 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![5-of-6 Case 1](docs/graphs/configurations/5-of-6/case-1.svg) |
-| 2 | 15 | 3 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![5-of-6 Case 2](docs/graphs/configurations/5-of-6/case-2.svg) |
-| 3 | 20 | 2 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 3 point(s) with different secrets. | ![5-of-6 Case 3](docs/graphs/configurations/5-of-6/case-3.svg) |
-| 4 | 15 | 1 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 4 point(s) with different secrets. | ![5-of-6 Case 4](docs/graphs/configurations/5-of-6/case-4.svg) |
-| 5 | 6 | 0 | Unlocked | Exact threshold met; 5 distinct points uniquely determine f(x) via Lagrange interpolation. | ![5-of-6 Case 5](docs/graphs/configurations/5-of-6/case-5.svg) |
-| 6 | 1 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![5-of-6 Case 6](docs/graphs/configurations/5-of-6/case-6.svg) |
-
-</details>
-
-<details>
-<summary><strong>2-of-7</strong> — Linear (max degree 1, fault tolerance T = 5, unlocking teams C(7,2) = 21)</summary>
-
-- **Total key holders (n):** 7
-- **Required threshold (k):** 2
-- **Maximum polynomial degree (k − 1):** 1 (Linear)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 + 3/2x
-- **Example shares:** K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2), K4=(4, 13), K5=(5, 29/2), K6=(6, 16), K7=(7, 35/2)
-- **Fault tolerance (T = n − k):** 5 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![2-of-7 Overview](docs/graphs/configurations/2-of-7/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 2 | Locked | No shares provided; 2 independent points required. | ![2-of-7 Case 0](docs/graphs/configurations/2-of-7/case-0.svg) |
-| 1 | 7 | 1 | Locked | Degree 1 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![2-of-7 Case 1](docs/graphs/configurations/2-of-7/case-1.svg) |
-| 2 | 21 | 0 | Unlocked | Exact threshold met; 2 distinct points uniquely determine f(x) via Lagrange interpolation. | ![2-of-7 Case 2](docs/graphs/configurations/2-of-7/case-2.svg) |
-| 3 | 35 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![2-of-7 Case 3](docs/graphs/configurations/2-of-7/case-3.svg) |
-| 4 | 35 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![2-of-7 Case 4](docs/graphs/configurations/2-of-7/case-4.svg) |
-| 5 | 21 | 0 | Unlocked | Threshold already satisfied; 3 extra share(s) checked for consistency. | ![2-of-7 Case 5](docs/graphs/configurations/2-of-7/case-5.svg) |
-| 6 | 7 | 0 | Unlocked | Threshold already satisfied; 4 extra share(s) checked for consistency. | ![2-of-7 Case 6](docs/graphs/configurations/2-of-7/case-6.svg) |
-| 7 | 1 | 0 | Unlocked | Threshold already satisfied; 5 extra share(s) checked for consistency. | ![2-of-7 Case 7](docs/graphs/configurations/2-of-7/case-7.svg) |
-
-</details>
-
-<details>
-<summary><strong>3-of-7</strong> — Quadratic (max degree 2, fault tolerance T = 4, unlocking teams C(7,3) = 35)</summary>
-
-- **Total key holders (n):** 7
-- **Required threshold (k):** 3
-- **Maximum polynomial degree (k − 1):** 2 (Quadratic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 - 24/5x + 4/5x^2
-- **Example shares:** K1=(1, 3), K2=(2, 3/5), K3=(3, -1/5), K4=(4, 3/5), K5=(5, 3), K6=(6, 7), K7=(7, 63/5)
-- **Fault tolerance (T = n − k):** 4 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![3-of-7 Overview](docs/graphs/configurations/3-of-7/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 3 | Locked | No shares provided; 3 independent points required. | ![3-of-7 Case 0](docs/graphs/configurations/3-of-7/case-0.svg) |
-| 1 | 7 | 2 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![3-of-7 Case 1](docs/graphs/configurations/3-of-7/case-1.svg) |
-| 2 | 21 | 1 | Locked | Degree 2 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![3-of-7 Case 2](docs/graphs/configurations/3-of-7/case-2.svg) |
-| 3 | 35 | 0 | Unlocked | Exact threshold met; 3 distinct points uniquely determine f(x) via Lagrange interpolation. | ![3-of-7 Case 3](docs/graphs/configurations/3-of-7/case-3.svg) |
-| 4 | 35 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![3-of-7 Case 4](docs/graphs/configurations/3-of-7/case-4.svg) |
-| 5 | 21 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![3-of-7 Case 5](docs/graphs/configurations/3-of-7/case-5.svg) |
-| 6 | 7 | 0 | Unlocked | Threshold already satisfied; 3 extra share(s) checked for consistency. | ![3-of-7 Case 6](docs/graphs/configurations/3-of-7/case-6.svg) |
-| 7 | 1 | 0 | Unlocked | Threshold already satisfied; 4 extra share(s) checked for consistency. | ![3-of-7 Case 7](docs/graphs/configurations/3-of-7/case-7.svg) |
-
-</details>
-
-<details>
-<summary><strong>4-of-7</strong> — Cubic (max degree 3, fault tolerance T = 3, unlocking teams C(7,4) = 35)</summary>
-
-- **Total key holders (n):** 7
-- **Required threshold (k):** 4
-- **Maximum polynomial degree (k − 1):** 3 (Cubic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 - 9/2x + 21/10x^2 - 1/4x^3
-- **Example shares:** K1=(1, 87/20), K2=(2, 22/5), K3=(3, 113/20), K4=(4, 33/5), K5=(5, 23/4), K6=(6, 8/5), K7=(7, -147/20)
-- **Fault tolerance (T = n − k):** 3 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![4-of-7 Overview](docs/graphs/configurations/4-of-7/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 4 | Locked | No shares provided; 4 independent points required. | ![4-of-7 Case 0](docs/graphs/configurations/4-of-7/case-0.svg) |
-| 1 | 7 | 3 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![4-of-7 Case 1](docs/graphs/configurations/4-of-7/case-1.svg) |
-| 2 | 21 | 2 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![4-of-7 Case 2](docs/graphs/configurations/4-of-7/case-2.svg) |
-| 3 | 35 | 1 | Locked | Degree 3 polynomial undetermined; multiple valid curves pass through 3 point(s) with different secrets. | ![4-of-7 Case 3](docs/graphs/configurations/4-of-7/case-3.svg) |
-| 4 | 35 | 0 | Unlocked | Exact threshold met; 4 distinct points uniquely determine f(x) via Lagrange interpolation. | ![4-of-7 Case 4](docs/graphs/configurations/4-of-7/case-4.svg) |
-| 5 | 21 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![4-of-7 Case 5](docs/graphs/configurations/4-of-7/case-5.svg) |
-| 6 | 7 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![4-of-7 Case 6](docs/graphs/configurations/4-of-7/case-6.svg) |
-| 7 | 1 | 0 | Unlocked | Threshold already satisfied; 3 extra share(s) checked for consistency. | ![4-of-7 Case 7](docs/graphs/configurations/4-of-7/case-7.svg) |
-
-</details>
-
-<details>
-<summary><strong>5-of-7</strong> — Quartic (max degree 4, fault tolerance T = 2, unlocking teams C(7,5) = 21)</summary>
-
-- **Total key holders (n):** 7
-- **Required threshold (k):** 5
-- **Maximum polynomial degree (k − 1):** 4 (Quartic)
-- **Synthetic secret:** S = 7
-- **Example polynomial:** f(x) = 7 + 6/5x - 11/20x^2 + 7/50x^3 - 3/200x^4
-- **Example shares:** K1=(1, 311/40), K2=(2, 202/25), K3=(3, 1643/200), K4=(4, 203/25), K5=(5, 59/8), K6=(6, 26/5), K7=(7, 91/200)
-- **Fault tolerance (T = n − k):** 2 unavailable holder(s) tolerated (does not protect against corrupted/malicious shares)
-
-![5-of-7 Overview](docs/graphs/configurations/5-of-7/overview.svg)
-
-| Selected (m) | Possible Subsets C(n, m) | Remaining Needed | Status | Why Reconstruction Succeeds or Fails | Graph |
-|---:|---:|---:|---|---|---|
-| 0 | 1 | 5 | Locked | No shares provided; 5 independent points required. | ![5-of-7 Case 0](docs/graphs/configurations/5-of-7/case-0.svg) |
-| 1 | 7 | 4 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 1 point(s) with different secrets. | ![5-of-7 Case 1](docs/graphs/configurations/5-of-7/case-1.svg) |
-| 2 | 21 | 3 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 2 point(s) with different secrets. | ![5-of-7 Case 2](docs/graphs/configurations/5-of-7/case-2.svg) |
-| 3 | 35 | 2 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 3 point(s) with different secrets. | ![5-of-7 Case 3](docs/graphs/configurations/5-of-7/case-3.svg) |
-| 4 | 35 | 1 | Locked | Degree 4 polynomial undetermined; multiple valid curves pass through 4 point(s) with different secrets. | ![5-of-7 Case 4](docs/graphs/configurations/5-of-7/case-4.svg) |
-| 5 | 21 | 0 | Unlocked | Exact threshold met; 5 distinct points uniquely determine f(x) via Lagrange interpolation. | ![5-of-7 Case 5](docs/graphs/configurations/5-of-7/case-5.svg) |
-| 6 | 7 | 0 | Unlocked | Threshold already satisfied; 1 extra share(s) checked for consistency. | ![5-of-7 Case 6](docs/graphs/configurations/5-of-7/case-6.svg) |
-| 7 | 1 | 0 | Unlocked | Threshold already satisfied; 2 extra share(s) checked for consistency. | ![5-of-7 Case 7](docs/graphs/configurations/5-of-7/case-7.svg) |
-
-</details>
-
----
-
 ## Detailed 5-of-7 Case Study
 
-The **5-of-7** configuration (`n = 7`, `k = 5`, max degree `4`, fault tolerance `T = 2`) is Vault7's flagship demonstration. Using the deterministic polynomial from `vault7_math.demo(5, 7, 7)`:
-
-$$
-f(x) = 7 + \frac{6}{5}x - \frac{11}{20}x^2 + \frac{7}{50}x^3 - \frac{3}{200}x^4
-$$
-
-With synthetic secret $S = f(0) = 7$ and shares:
-
-`K1=(1, 311/40)`, `K2=(2, 202/25)`, `K3=(3, 1643/200)`, `K4=(4, 203/25)`, `K5=(5, 59/8)`, `K6=(6, 26/5)`, `K7=(7, 91/200)`
-
-![5-of-7 Complete 8-Scenario Overview](docs/graphs/configurations/5-of-7/overview.svg)
+The **5-of-7** configuration (`n = 7`, `k = 5`, max degree `4`, fault tolerance `T = 2`) is Vault7's primary case study and is shown expanded below with **one independent SVG per scenario (Cases 0 through 7)**:
 
 | Selected shares | Possible subsets | Additional shares required | Status |
 |---:|---:|---:|---|
@@ -668,90 +181,2459 @@ With synthetic secret $S = f(0) = 7$ and shares:
 | 6 | 7 | 0 | Unlocked |
 | 7 | 1 | 0 | Unlocked |
 
-### Highlight: Case 4 vs. Case 5 (Why One Missing Share Changes Everything)
+<a id="config-5-of-7"></a>
 
-![4 vs 5 Share Comparison](docs/graphs/4-vs-5-comparison.svg)
+- **Total holders (`n`):** `7` | **Required threshold (`k`):** `5` | **Max degree:** `4` (Quartic) | **Fault tolerance (`T = n - k`):** `2`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 + 6/5x - 11/20x^2 + 7/50x^3 - 3/200x^4`
+- **Example shares:** `K1=(1, 311/40), K2=(2, 202/25), K3=(3, 1643/200), K4=(4, 203/25), K5=(5, 59/8), K6=(6, 26/5), K7=(7, 91/200)`
 
-- **Case 4 (Four shares)**: Even with 4 of 5 shares known (`K1..K4`), infinitely many degree-4 polynomials pass through all four points while crossing $x = 0$ at different heights. Being one share short gives **zero** partial information in finite-field Shamir Secret Sharing.
-- **Case 5 (Five shares)**: Adding any 5th distinct valid share (whether `K5`, `K6`, or `K7`—across all $\binom{7}{5} = 21$ valid teams) uniquely determines the quartic polynomial and recovers $S = 7$.
-- **Cases 6 & 7 (Six and Seven shares)**: Reconstruction already succeeded at 5 shares; the 6th and 7th shares are checked for consistency against the reconstructed polynomial. (Note: basic Shamir Secret Sharing detects inconsistency when $m > k$, but does not automatically identify which specific share was corrupted without Verifiable Secret Sharing.)
+#### 5-of-7 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 5 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 5 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many quartic polynomials (degree ≤ 4) remain compatible with every possible secret.
+
+![5-of-7 — 0 selected shares](docs/graphs/configurations/5-of-7/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 5 distinct valid shares are required.
+
+---
+
+#### 5-of-7 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 5 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 4 |
+| Possible holder subsets | 7 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-7 — 1 selected shares](docs/graphs/configurations/5-of-7/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (4 more required).
+
+---
+
+#### 5-of-7 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 5 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 21 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-7 — 2 selected shares](docs/graphs/configurations/5-of-7/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (3 more required).
+
+---
+
+#### 5-of-7 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 5 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 35 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 3 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-7 — 3 selected shares](docs/graphs/configurations/5-of-7/case-3.svg)
+
+**Observation:** 3 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 5-of-7 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 5 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 35 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 4 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-7 — 4 selected shares](docs/graphs/configurations/5-of-7/case-4.svg)
+
+**Observation:** 4 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 5-of-7 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 5 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 21 |
+| Status | Unlocked |
+
+The 5th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique quartic polynomial.
+
+![5-of-7 — 5 selected shares](docs/graphs/configurations/5-of-7/case-5.svg)
+
+**Observation:** 5 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 5-of-7 — Case 6: 6 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 5 |
+| Selected shares | 6 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 7 |
+| Status | Unlocked |
+
+The threshold (5) is already satisfied. All 6 shares are checked for consistency against the unique reconstructed quartic polynomial.
+
+![5-of-7 — 6 selected shares](docs/graphs/configurations/5-of-7/case-6.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 5-of-7 — Case 7: 7 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 5 |
+| Selected shares | 7 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (5) is already satisfied. All 7 shares are checked for consistency against the unique reconstructed quartic polynomial.
+
+![5-of-7 — 7 selected shares](docs/graphs/configurations/5-of-7/case-7.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
 
 ![Holder Combination Distribution n=7](docs/graphs/combination-distribution.svg)
 
 ---
 
+## All Other Threshold Scenarios
+
+Expand any of the remaining 17 threshold configurations below to view all **102 additional individual scenario graphs** (combined with the 8 `5-of-7` graphs above = **110 independent scenario SVGs**):
+
+<a id="config-2-of-2"></a>
+
+<details>
+<summary><strong>2-of-2</strong> — Linear (max degree 1, fault tolerance T = 0, 3 individual scenarios)</summary>
+
+- **Total holders (`n`):** `2` | **Required threshold (`k`):** `2` | **Max degree:** `1` (Linear) | **Fault tolerance (`T = n - k`):** `0`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 + 3/2x`
+- **Example shares:** `K1=(1, 17/2), K2=(2, 10)`
+
+#### 2-of-2 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 2 |
+| Required shares | 2 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many linear polynomials (degree ≤ 1) remain compatible with every possible secret.
+
+![2-of-2 — 0 selected shares](docs/graphs/configurations/2-of-2/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 2 distinct valid shares are required.
+
+---
+
+#### 2-of-2 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 2 |
+| Required shares | 2 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 2 |
+| Status | Locked |
+
+Multiple mathematically valid linear polynomials (degree ≤ 1) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![2-of-2 — 1 selected shares](docs/graphs/configurations/2-of-2/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 2-of-2 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 2 |
+| Required shares | 2 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The 2th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique linear polynomial.
+
+![2-of-2 — 2 selected shares](docs/graphs/configurations/2-of-2/case-2.svg)
+
+**Observation:** 2 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+</details>
+
+<a id="config-2-of-3"></a>
+
+<details>
+<summary><strong>2-of-3</strong> — Linear (max degree 1, fault tolerance T = 1, 4 individual scenarios)</summary>
+
+- **Total holders (`n`):** `3` | **Required threshold (`k`):** `2` | **Max degree:** `1` (Linear) | **Fault tolerance (`T = n - k`):** `1`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 + 3/2x`
+- **Example shares:** `K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2)`
+
+#### 2-of-3 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 3 |
+| Required shares | 2 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many linear polynomials (degree ≤ 1) remain compatible with every possible secret.
+
+![2-of-3 — 0 selected shares](docs/graphs/configurations/2-of-3/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 2 distinct valid shares are required.
+
+---
+
+#### 2-of-3 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 3 |
+| Required shares | 2 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 3 |
+| Status | Locked |
+
+Multiple mathematically valid linear polynomials (degree ≤ 1) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![2-of-3 — 1 selected shares](docs/graphs/configurations/2-of-3/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 2-of-3 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 3 |
+| Required shares | 2 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 3 |
+| Status | Unlocked |
+
+The 2th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique linear polynomial.
+
+![2-of-3 — 2 selected shares](docs/graphs/configurations/2-of-3/case-2.svg)
+
+**Observation:** 2 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 2-of-3 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 3 |
+| Required shares | 2 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 3 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-3 — 3 selected shares](docs/graphs/configurations/2-of-3/case-3.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-3-of-3"></a>
+
+<details>
+<summary><strong>3-of-3</strong> — Quadratic (max degree 2, fault tolerance T = 0, 4 individual scenarios)</summary>
+
+- **Total holders (`n`):** `3` | **Required threshold (`k`):** `3` | **Max degree:** `2` (Quadratic) | **Fault tolerance (`T = n - k`):** `0`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 - 12/5x + 4/5x^2`
+- **Example shares:** `K1=(1, 27/5), K2=(2, 27/5), K3=(3, 7)`
+
+#### 3-of-3 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 3 |
+| Required shares | 3 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many quadratic polynomials (degree ≤ 2) remain compatible with every possible secret.
+
+![3-of-3 — 0 selected shares](docs/graphs/configurations/3-of-3/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 3 distinct valid shares are required.
+
+---
+
+#### 3-of-3 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 3 |
+| Required shares | 3 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 3 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-3 — 1 selected shares](docs/graphs/configurations/3-of-3/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 3-of-3 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 3 |
+| Required shares | 3 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 3 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-3 — 2 selected shares](docs/graphs/configurations/3-of-3/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 3-of-3 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 3 |
+| Required shares | 3 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The 3th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique quadratic polynomial.
+
+![3-of-3 — 3 selected shares](docs/graphs/configurations/3-of-3/case-3.svg)
+
+**Observation:** 3 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+</details>
+
+<a id="config-2-of-4"></a>
+
+<details>
+<summary><strong>2-of-4</strong> — Linear (max degree 1, fault tolerance T = 2, 5 individual scenarios)</summary>
+
+- **Total holders (`n`):** `4` | **Required threshold (`k`):** `2` | **Max degree:** `1` (Linear) | **Fault tolerance (`T = n - k`):** `2`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 + 3/2x`
+- **Example shares:** `K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2), K4=(4, 13)`
+
+#### 2-of-4 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 2 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many linear polynomials (degree ≤ 1) remain compatible with every possible secret.
+
+![2-of-4 — 0 selected shares](docs/graphs/configurations/2-of-4/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 2 distinct valid shares are required.
+
+---
+
+#### 2-of-4 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 2 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 4 |
+| Status | Locked |
+
+Multiple mathematically valid linear polynomials (degree ≤ 1) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![2-of-4 — 1 selected shares](docs/graphs/configurations/2-of-4/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 2-of-4 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 2 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 6 |
+| Status | Unlocked |
+
+The 2th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique linear polynomial.
+
+![2-of-4 — 2 selected shares](docs/graphs/configurations/2-of-4/case-2.svg)
+
+**Observation:** 2 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 2-of-4 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 2 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 4 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 3 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-4 — 3 selected shares](docs/graphs/configurations/2-of-4/case-3.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-4 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 2 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 4 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-4 — 4 selected shares](docs/graphs/configurations/2-of-4/case-4.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-3-of-4"></a>
+
+<details>
+<summary><strong>3-of-4</strong> — Quadratic (max degree 2, fault tolerance T = 1, 5 individual scenarios)</summary>
+
+- **Total holders (`n`):** `4` | **Required threshold (`k`):** `3` | **Max degree:** `2` (Quadratic) | **Fault tolerance (`T = n - k`):** `1`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 - 16/5x + 4/5x^2`
+- **Example shares:** `K1=(1, 23/5), K2=(2, 19/5), K3=(3, 23/5), K4=(4, 7)`
+
+#### 3-of-4 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 3 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many quadratic polynomials (degree ≤ 2) remain compatible with every possible secret.
+
+![3-of-4 — 0 selected shares](docs/graphs/configurations/3-of-4/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 3 distinct valid shares are required.
+
+---
+
+#### 3-of-4 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 3 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 4 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-4 — 1 selected shares](docs/graphs/configurations/3-of-4/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 3-of-4 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 3 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 6 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-4 — 2 selected shares](docs/graphs/configurations/3-of-4/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 3-of-4 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 3 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 4 |
+| Status | Unlocked |
+
+The 3th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique quadratic polynomial.
+
+![3-of-4 — 3 selected shares](docs/graphs/configurations/3-of-4/case-3.svg)
+
+**Observation:** 3 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 3-of-4 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 3 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 4 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-4 — 4 selected shares](docs/graphs/configurations/3-of-4/case-4.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-4-of-4"></a>
+
+<details>
+<summary><strong>4-of-4</strong> — Cubic (max degree 3, fault tolerance T = 0, 5 individual scenarios)</summary>
+
+- **Total holders (`n`):** `4` | **Required threshold (`k`):** `4` | **Max degree:** `3` (Cubic) | **Fault tolerance (`T = n - k`):** `0`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 - 9/2x + 21/10x^2 - 1/4x^3`
+- **Example shares:** `K1=(1, 87/20), K2=(2, 22/5), K3=(3, 113/20), K4=(4, 33/5)`
+
+#### 4-of-4 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 4 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 4 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many cubic polynomials (degree ≤ 3) remain compatible with every possible secret.
+
+![4-of-4 — 0 selected shares](docs/graphs/configurations/4-of-4/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 4 distinct valid shares are required.
+
+---
+
+#### 4-of-4 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 4 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 4 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-4 — 1 selected shares](docs/graphs/configurations/4-of-4/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (3 more required).
+
+---
+
+#### 4-of-4 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 4 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 6 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-4 — 2 selected shares](docs/graphs/configurations/4-of-4/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 4-of-4 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 4 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 4 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 3 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-4 — 3 selected shares](docs/graphs/configurations/4-of-4/case-3.svg)
+
+**Observation:** 3 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 4-of-4 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 4 |
+| Required shares | 4 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The 4th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique cubic polynomial.
+
+![4-of-4 — 4 selected shares](docs/graphs/configurations/4-of-4/case-4.svg)
+
+**Observation:** 4 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+</details>
+
+<a id="config-2-of-5"></a>
+
+<details>
+<summary><strong>2-of-5</strong> — Linear (max degree 1, fault tolerance T = 3, 6 individual scenarios)</summary>
+
+- **Total holders (`n`):** `5` | **Required threshold (`k`):** `2` | **Max degree:** `1` (Linear) | **Fault tolerance (`T = n - k`):** `3`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 + 3/2x`
+- **Example shares:** `K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2), K4=(4, 13), K5=(5, 29/2)`
+
+#### 2-of-5 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 2 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many linear polynomials (degree ≤ 1) remain compatible with every possible secret.
+
+![2-of-5 — 0 selected shares](docs/graphs/configurations/2-of-5/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 2 distinct valid shares are required.
+
+---
+
+#### 2-of-5 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 2 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 5 |
+| Status | Locked |
+
+Multiple mathematically valid linear polynomials (degree ≤ 1) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![2-of-5 — 1 selected shares](docs/graphs/configurations/2-of-5/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 2-of-5 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 2 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 10 |
+| Status | Unlocked |
+
+The 2th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique linear polynomial.
+
+![2-of-5 — 2 selected shares](docs/graphs/configurations/2-of-5/case-2.svg)
+
+**Observation:** 2 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 2-of-5 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 2 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 10 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 3 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-5 — 3 selected shares](docs/graphs/configurations/2-of-5/case-3.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-5 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 2 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 5 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 4 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-5 — 4 selected shares](docs/graphs/configurations/2-of-5/case-4.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-5 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 2 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 5 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-5 — 5 selected shares](docs/graphs/configurations/2-of-5/case-5.svg)
+
+**Observation:** Threshold already met; 3 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-3-of-5"></a>
+
+<details>
+<summary><strong>3-of-5</strong> — Quadratic (max degree 2, fault tolerance T = 2, 6 individual scenarios)</summary>
+
+- **Total holders (`n`):** `5` | **Required threshold (`k`):** `3` | **Max degree:** `2` (Quadratic) | **Fault tolerance (`T = n - k`):** `2`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 - 4x + 4/5x^2`
+- **Example shares:** `K1=(1, 19/5), K2=(2, 11/5), K3=(3, 11/5), K4=(4, 19/5), K5=(5, 7)`
+
+#### 3-of-5 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 3 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many quadratic polynomials (degree ≤ 2) remain compatible with every possible secret.
+
+![3-of-5 — 0 selected shares](docs/graphs/configurations/3-of-5/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 3 distinct valid shares are required.
+
+---
+
+#### 3-of-5 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 3 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 5 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-5 — 1 selected shares](docs/graphs/configurations/3-of-5/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 3-of-5 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 3 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 10 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-5 — 2 selected shares](docs/graphs/configurations/3-of-5/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 3-of-5 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 3 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 10 |
+| Status | Unlocked |
+
+The 3th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique quadratic polynomial.
+
+![3-of-5 — 3 selected shares](docs/graphs/configurations/3-of-5/case-3.svg)
+
+**Observation:** 3 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 3-of-5 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 3 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 5 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 4 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-5 — 4 selected shares](docs/graphs/configurations/3-of-5/case-4.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 3-of-5 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 3 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 5 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-5 — 5 selected shares](docs/graphs/configurations/3-of-5/case-5.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-4-of-5"></a>
+
+<details>
+<summary><strong>4-of-5</strong> — Cubic (max degree 3, fault tolerance T = 1, 6 individual scenarios)</summary>
+
+- **Total holders (`n`):** `5` | **Required threshold (`k`):** `4` | **Max degree:** `3` (Cubic) | **Fault tolerance (`T = n - k`):** `1`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 - 9/2x + 21/10x^2 - 1/4x^3`
+- **Example shares:** `K1=(1, 87/20), K2=(2, 22/5), K3=(3, 113/20), K4=(4, 33/5), K5=(5, 23/4)`
+
+#### 4-of-5 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 4 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 4 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many cubic polynomials (degree ≤ 3) remain compatible with every possible secret.
+
+![4-of-5 — 0 selected shares](docs/graphs/configurations/4-of-5/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 4 distinct valid shares are required.
+
+---
+
+#### 4-of-5 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 4 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 5 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-5 — 1 selected shares](docs/graphs/configurations/4-of-5/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (3 more required).
+
+---
+
+#### 4-of-5 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 4 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 10 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-5 — 2 selected shares](docs/graphs/configurations/4-of-5/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 4-of-5 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 4 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 10 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 3 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-5 — 3 selected shares](docs/graphs/configurations/4-of-5/case-3.svg)
+
+**Observation:** 3 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 4-of-5 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 4 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 5 |
+| Status | Unlocked |
+
+The 4th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique cubic polynomial.
+
+![4-of-5 — 4 selected shares](docs/graphs/configurations/4-of-5/case-4.svg)
+
+**Observation:** 4 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 4-of-5 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 4 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (4) is already satisfied. All 5 shares are checked for consistency against the unique reconstructed cubic polynomial.
+
+![4-of-5 — 5 selected shares](docs/graphs/configurations/4-of-5/case-5.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-5-of-5"></a>
+
+<details>
+<summary><strong>5-of-5</strong> — Quartic (max degree 4, fault tolerance T = 0, 6 individual scenarios)</summary>
+
+- **Total holders (`n`):** `5` | **Required threshold (`k`):** `5` | **Max degree:** `4` (Quartic) | **Fault tolerance (`T = n - k`):** `0`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 + 6/5x - 11/20x^2 + 7/50x^3 - 3/200x^4`
+- **Example shares:** `K1=(1, 311/40), K2=(2, 202/25), K3=(3, 1643/200), K4=(4, 203/25), K5=(5, 59/8)`
+
+#### 5-of-5 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 5 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 5 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many quartic polynomials (degree ≤ 4) remain compatible with every possible secret.
+
+![5-of-5 — 0 selected shares](docs/graphs/configurations/5-of-5/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 5 distinct valid shares are required.
+
+---
+
+#### 5-of-5 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 5 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 4 |
+| Possible holder subsets | 5 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-5 — 1 selected shares](docs/graphs/configurations/5-of-5/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (4 more required).
+
+---
+
+#### 5-of-5 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 5 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 10 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-5 — 2 selected shares](docs/graphs/configurations/5-of-5/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (3 more required).
+
+---
+
+#### 5-of-5 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 5 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 10 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 3 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-5 — 3 selected shares](docs/graphs/configurations/5-of-5/case-3.svg)
+
+**Observation:** 3 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 5-of-5 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 5 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 5 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 4 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-5 — 4 selected shares](docs/graphs/configurations/5-of-5/case-4.svg)
+
+**Observation:** 4 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 5-of-5 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 5 |
+| Required shares | 5 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The 5th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique quartic polynomial.
+
+![5-of-5 — 5 selected shares](docs/graphs/configurations/5-of-5/case-5.svg)
+
+**Observation:** 5 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+</details>
+
+<a id="config-2-of-6"></a>
+
+<details>
+<summary><strong>2-of-6</strong> — Linear (max degree 1, fault tolerance T = 4, 7 individual scenarios)</summary>
+
+- **Total holders (`n`):** `6` | **Required threshold (`k`):** `2` | **Max degree:** `1` (Linear) | **Fault tolerance (`T = n - k`):** `4`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 + 3/2x`
+- **Example shares:** `K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2), K4=(4, 13), K5=(5, 29/2), K6=(6, 16)`
+
+#### 2-of-6 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 2 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many linear polynomials (degree ≤ 1) remain compatible with every possible secret.
+
+![2-of-6 — 0 selected shares](docs/graphs/configurations/2-of-6/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 2 distinct valid shares are required.
+
+---
+
+#### 2-of-6 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 2 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 6 |
+| Status | Locked |
+
+Multiple mathematically valid linear polynomials (degree ≤ 1) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![2-of-6 — 1 selected shares](docs/graphs/configurations/2-of-6/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 2-of-6 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 2 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 15 |
+| Status | Unlocked |
+
+The 2th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique linear polynomial.
+
+![2-of-6 — 2 selected shares](docs/graphs/configurations/2-of-6/case-2.svg)
+
+**Observation:** 2 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 2-of-6 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 2 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 20 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 3 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-6 — 3 selected shares](docs/graphs/configurations/2-of-6/case-3.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-6 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 2 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 15 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 4 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-6 — 4 selected shares](docs/graphs/configurations/2-of-6/case-4.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-6 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 2 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 6 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 5 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-6 — 5 selected shares](docs/graphs/configurations/2-of-6/case-5.svg)
+
+**Observation:** Threshold already met; 3 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-6 — Case 6: 6 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 2 |
+| Selected shares | 6 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 6 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-6 — 6 selected shares](docs/graphs/configurations/2-of-6/case-6.svg)
+
+**Observation:** Threshold already met; 4 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-3-of-6"></a>
+
+<details>
+<summary><strong>3-of-6</strong> — Quadratic (max degree 2, fault tolerance T = 3, 7 individual scenarios)</summary>
+
+- **Total holders (`n`):** `6` | **Required threshold (`k`):** `3` | **Max degree:** `2` (Quadratic) | **Fault tolerance (`T = n - k`):** `3`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 - 24/5x + 4/5x^2`
+- **Example shares:** `K1=(1, 3), K2=(2, 3/5), K3=(3, -1/5), K4=(4, 3/5), K5=(5, 3), K6=(6, 7)`
+
+#### 3-of-6 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 3 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many quadratic polynomials (degree ≤ 2) remain compatible with every possible secret.
+
+![3-of-6 — 0 selected shares](docs/graphs/configurations/3-of-6/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 3 distinct valid shares are required.
+
+---
+
+#### 3-of-6 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 3 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 6 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-6 — 1 selected shares](docs/graphs/configurations/3-of-6/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 3-of-6 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 3 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 15 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-6 — 2 selected shares](docs/graphs/configurations/3-of-6/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 3-of-6 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 3 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 20 |
+| Status | Unlocked |
+
+The 3th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique quadratic polynomial.
+
+![3-of-6 — 3 selected shares](docs/graphs/configurations/3-of-6/case-3.svg)
+
+**Observation:** 3 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 3-of-6 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 3 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 15 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 4 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-6 — 4 selected shares](docs/graphs/configurations/3-of-6/case-4.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 3-of-6 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 3 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 6 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 5 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-6 — 5 selected shares](docs/graphs/configurations/3-of-6/case-5.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 3-of-6 — Case 6: 6 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 3 |
+| Selected shares | 6 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 6 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-6 — 6 selected shares](docs/graphs/configurations/3-of-6/case-6.svg)
+
+**Observation:** Threshold already met; 3 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-4-of-6"></a>
+
+<details>
+<summary><strong>4-of-6</strong> — Cubic (max degree 3, fault tolerance T = 2, 7 individual scenarios)</summary>
+
+- **Total holders (`n`):** `6` | **Required threshold (`k`):** `4` | **Max degree:** `3` (Cubic) | **Fault tolerance (`T = n - k`):** `2`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 - 9/2x + 21/10x^2 - 1/4x^3`
+- **Example shares:** `K1=(1, 87/20), K2=(2, 22/5), K3=(3, 113/20), K4=(4, 33/5), K5=(5, 23/4), K6=(6, 8/5)`
+
+#### 4-of-6 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 4 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 4 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many cubic polynomials (degree ≤ 3) remain compatible with every possible secret.
+
+![4-of-6 — 0 selected shares](docs/graphs/configurations/4-of-6/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 4 distinct valid shares are required.
+
+---
+
+#### 4-of-6 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 4 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 6 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-6 — 1 selected shares](docs/graphs/configurations/4-of-6/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (3 more required).
+
+---
+
+#### 4-of-6 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 4 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 15 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-6 — 2 selected shares](docs/graphs/configurations/4-of-6/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 4-of-6 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 4 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 20 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 3 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-6 — 3 selected shares](docs/graphs/configurations/4-of-6/case-3.svg)
+
+**Observation:** 3 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 4-of-6 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 4 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 15 |
+| Status | Unlocked |
+
+The 4th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique cubic polynomial.
+
+![4-of-6 — 4 selected shares](docs/graphs/configurations/4-of-6/case-4.svg)
+
+**Observation:** 4 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 4-of-6 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 4 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 6 |
+| Status | Unlocked |
+
+The threshold (4) is already satisfied. All 5 shares are checked for consistency against the unique reconstructed cubic polynomial.
+
+![4-of-6 — 5 selected shares](docs/graphs/configurations/4-of-6/case-5.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 4-of-6 — Case 6: 6 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 4 |
+| Selected shares | 6 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (4) is already satisfied. All 6 shares are checked for consistency against the unique reconstructed cubic polynomial.
+
+![4-of-6 — 6 selected shares](docs/graphs/configurations/4-of-6/case-6.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-5-of-6"></a>
+
+<details>
+<summary><strong>5-of-6</strong> — Quartic (max degree 4, fault tolerance T = 1, 7 individual scenarios)</summary>
+
+- **Total holders (`n`):** `6` | **Required threshold (`k`):** `5` | **Max degree:** `4` (Quartic) | **Fault tolerance (`T = n - k`):** `1`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 + 6/5x - 11/20x^2 + 7/50x^3 - 3/200x^4`
+- **Example shares:** `K1=(1, 311/40), K2=(2, 202/25), K3=(3, 1643/200), K4=(4, 203/25), K5=(5, 59/8), K6=(6, 26/5)`
+
+#### 5-of-6 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 5 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 5 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many quartic polynomials (degree ≤ 4) remain compatible with every possible secret.
+
+![5-of-6 — 0 selected shares](docs/graphs/configurations/5-of-6/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 5 distinct valid shares are required.
+
+---
+
+#### 5-of-6 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 5 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 4 |
+| Possible holder subsets | 6 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-6 — 1 selected shares](docs/graphs/configurations/5-of-6/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (4 more required).
+
+---
+
+#### 5-of-6 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 5 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 15 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-6 — 2 selected shares](docs/graphs/configurations/5-of-6/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (3 more required).
+
+---
+
+#### 5-of-6 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 5 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 20 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 3 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-6 — 3 selected shares](docs/graphs/configurations/5-of-6/case-3.svg)
+
+**Observation:** 3 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 5-of-6 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 5 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 15 |
+| Status | Locked |
+
+Multiple mathematically valid quartic polynomials (degree ≤ 4) pass through all 4 selected share(s) while intersecting `x = 0` at different heights.
+
+![5-of-6 — 4 selected shares](docs/graphs/configurations/5-of-6/case-4.svg)
+
+**Observation:** 4 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 5-of-6 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 5 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 6 |
+| Status | Unlocked |
+
+The 5th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique quartic polynomial.
+
+![5-of-6 — 5 selected shares](docs/graphs/configurations/5-of-6/case-5.svg)
+
+**Observation:** 5 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 5-of-6 — Case 6: 6 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 6 |
+| Required shares | 5 |
+| Selected shares | 6 |
+| Maximum polynomial degree | 4 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (5) is already satisfied. All 6 shares are checked for consistency against the unique reconstructed quartic polynomial.
+
+![5-of-6 — 6 selected shares](docs/graphs/configurations/5-of-6/case-6.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-2-of-7"></a>
+
+<details>
+<summary><strong>2-of-7</strong> — Linear (max degree 1, fault tolerance T = 5, 8 individual scenarios)</summary>
+
+- **Total holders (`n`):** `7` | **Required threshold (`k`):** `2` | **Max degree:** `1` (Linear) | **Fault tolerance (`T = n - k`):** `5`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 + 3/2x`
+- **Example shares:** `K1=(1, 17/2), K2=(2, 10), K3=(3, 23/2), K4=(4, 13), K5=(5, 29/2), K6=(6, 16), K7=(7, 35/2)`
+
+#### 2-of-7 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 2 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many linear polynomials (degree ≤ 1) remain compatible with every possible secret.
+
+![2-of-7 — 0 selected shares](docs/graphs/configurations/2-of-7/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 2 distinct valid shares are required.
+
+---
+
+#### 2-of-7 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 2 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 7 |
+| Status | Locked |
+
+Multiple mathematically valid linear polynomials (degree ≤ 1) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![2-of-7 — 1 selected shares](docs/graphs/configurations/2-of-7/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 2-of-7 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 2 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 21 |
+| Status | Unlocked |
+
+The 2th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique linear polynomial.
+
+![2-of-7 — 2 selected shares](docs/graphs/configurations/2-of-7/case-2.svg)
+
+**Observation:** 2 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 2-of-7 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 2 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 35 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 3 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-7 — 3 selected shares](docs/graphs/configurations/2-of-7/case-3.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-7 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 2 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 35 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 4 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-7 — 4 selected shares](docs/graphs/configurations/2-of-7/case-4.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-7 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 2 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 21 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 5 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-7 — 5 selected shares](docs/graphs/configurations/2-of-7/case-5.svg)
+
+**Observation:** Threshold already met; 3 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-7 — Case 6: 6 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 2 |
+| Selected shares | 6 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 7 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 6 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-7 — 6 selected shares](docs/graphs/configurations/2-of-7/case-6.svg)
+
+**Observation:** Threshold already met; 4 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 2-of-7 — Case 7: 7 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 2 |
+| Selected shares | 7 |
+| Maximum polynomial degree | 1 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (2) is already satisfied. All 7 shares are checked for consistency against the unique reconstructed linear polynomial.
+
+![2-of-7 — 7 selected shares](docs/graphs/configurations/2-of-7/case-7.svg)
+
+**Observation:** Threshold already met; 5 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-3-of-7"></a>
+
+<details>
+<summary><strong>3-of-7</strong> — Quadratic (max degree 2, fault tolerance T = 4, 8 individual scenarios)</summary>
+
+- **Total holders (`n`):** `7` | **Required threshold (`k`):** `3` | **Max degree:** `2` (Quadratic) | **Fault tolerance (`T = n - k`):** `4`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 - 24/5x + 4/5x^2`
+- **Example shares:** `K1=(1, 3), K2=(2, 3/5), K3=(3, -1/5), K4=(4, 3/5), K5=(5, 3), K6=(6, 7), K7=(7, 63/5)`
+
+#### 3-of-7 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 3 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many quadratic polynomials (degree ≤ 2) remain compatible with every possible secret.
+
+![3-of-7 — 0 selected shares](docs/graphs/configurations/3-of-7/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 3 distinct valid shares are required.
+
+---
+
+#### 3-of-7 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 3 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 7 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-7 — 1 selected shares](docs/graphs/configurations/3-of-7/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 3-of-7 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 3 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 21 |
+| Status | Locked |
+
+Multiple mathematically valid quadratic polynomials (degree ≤ 2) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![3-of-7 — 2 selected shares](docs/graphs/configurations/3-of-7/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 3-of-7 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 3 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 35 |
+| Status | Unlocked |
+
+The 3th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique quadratic polynomial.
+
+![3-of-7 — 3 selected shares](docs/graphs/configurations/3-of-7/case-3.svg)
+
+**Observation:** 3 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 3-of-7 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 3 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 35 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 4 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-7 — 4 selected shares](docs/graphs/configurations/3-of-7/case-4.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 3-of-7 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 3 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 21 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 5 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-7 — 5 selected shares](docs/graphs/configurations/3-of-7/case-5.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 3-of-7 — Case 6: 6 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 3 |
+| Selected shares | 6 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 7 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 6 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-7 — 6 selected shares](docs/graphs/configurations/3-of-7/case-6.svg)
+
+**Observation:** Threshold already met; 3 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 3-of-7 — Case 7: 7 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 3 |
+| Selected shares | 7 |
+| Maximum polynomial degree | 2 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (3) is already satisfied. All 7 shares are checked for consistency against the unique reconstructed quadratic polynomial.
+
+![3-of-7 — 7 selected shares](docs/graphs/configurations/3-of-7/case-7.svg)
+
+**Observation:** Threshold already met; 4 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+<a id="config-4-of-7"></a>
+
+<details>
+<summary><strong>4-of-7</strong> — Cubic (max degree 3, fault tolerance T = 3, 8 individual scenarios)</summary>
+
+- **Total holders (`n`):** `7` | **Required threshold (`k`):** `4` | **Max degree:** `3` (Cubic) | **Fault tolerance (`T = n - k`):** `3`
+- **Synthetic secret:** `S = 7` | **Polynomial:** `f(x) = 7 - 9/2x + 21/10x^2 - 1/4x^3`
+- **Example shares:** `K1=(1, 87/20), K2=(2, 22/5), K3=(3, 113/20), K4=(4, 33/5), K5=(5, 23/4), K6=(6, 8/5), K7=(7, -147/20)`
+
+#### 4-of-7 — Case 0: 0 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 4 |
+| Selected shares | 0 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 4 |
+| Possible holder subsets | 1 |
+| Status | Locked |
+
+No share points are available, so infinitely many cubic polynomials (degree ≤ 3) remain compatible with every possible secret.
+
+![4-of-7 — 0 selected shares](docs/graphs/configurations/4-of-7/case-0.svg)
+
+**Observation:** Zero shares provide no information about the secret; 4 distinct valid shares are required.
+
+---
+
+#### 4-of-7 — Case 1: 1 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 4 |
+| Selected shares | 1 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 3 |
+| Possible holder subsets | 7 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 1 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-7 — 1 selected shares](docs/graphs/configurations/4-of-7/case-1.svg)
+
+**Observation:** 1 valid share(s) do not uniquely determine the secret (3 more required).
+
+---
+
+#### 4-of-7 — Case 2: 2 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 4 |
+| Selected shares | 2 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 2 |
+| Possible holder subsets | 21 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 2 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-7 — 2 selected shares](docs/graphs/configurations/4-of-7/case-2.svg)
+
+**Observation:** 2 valid share(s) do not uniquely determine the secret (2 more required).
+
+---
+
+#### 4-of-7 — Case 3: 3 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 4 |
+| Selected shares | 3 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 1 |
+| Possible holder subsets | 35 |
+| Status | Locked |
+
+Multiple mathematically valid cubic polynomials (degree ≤ 3) pass through all 3 selected share(s) while intersecting `x = 0` at different heights.
+
+![4-of-7 — 3 selected shares](docs/graphs/configurations/4-of-7/case-3.svg)
+
+**Observation:** 3 valid share(s) do not uniquely determine the secret (1 more required).
+
+---
+
+#### 4-of-7 — Case 4: 4 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 4 |
+| Selected shares | 4 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 35 |
+| Status | Unlocked |
+
+The 4th distinct valid share provides the final independent constraint needed for Lagrange interpolation to lock in the unique cubic polynomial.
+
+![4-of-7 — 4 selected shares](docs/graphs/configurations/4-of-7/case-4.svg)
+
+**Observation:** 4 valid distinct shares uniquely determine the polynomial and recover S = 7.
+
+---
+
+#### 4-of-7 — Case 5: 5 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 4 |
+| Selected shares | 5 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 21 |
+| Status | Unlocked |
+
+The threshold (4) is already satisfied. All 5 shares are checked for consistency against the unique reconstructed cubic polynomial.
+
+![4-of-7 — 5 selected shares](docs/graphs/configurations/4-of-7/case-5.svg)
+
+**Observation:** Threshold already met; 1 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 4-of-7 — Case 6: 6 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 4 |
+| Selected shares | 6 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 7 |
+| Status | Unlocked |
+
+The threshold (4) is already satisfied. All 6 shares are checked for consistency against the unique reconstructed cubic polynomial.
+
+![4-of-7 — 6 selected shares](docs/graphs/configurations/4-of-7/case-6.svg)
+
+**Observation:** Threshold already met; 2 additional share(s) provide redundancy and consistency verification.
+
+---
+
+#### 4-of-7 — Case 7: 7 selected share(s)
+
+| Parameter | Value |
+|---|---|
+| Total holders | 7 |
+| Required shares | 4 |
+| Selected shares | 7 |
+| Maximum polynomial degree | 3 |
+| Remaining shares required | 0 |
+| Possible holder subsets | 1 |
+| Status | Unlocked |
+
+The threshold (4) is already satisfied. All 7 shares are checked for consistency against the unique reconstructed cubic polynomial.
+
+![4-of-7 — 7 selected shares](docs/graphs/configurations/4-of-7/case-7.svg)
+
+**Observation:** Threshold already met; 3 additional share(s) provide redundancy and consistency verification.
+
+---
+
+</details>
+
+
+---
+
 ## Lagrange Interpolation
 
-### Formula
-
-Given $k$ distinct share pairs $(x_1, y_1), \dots, (x_k, y_k)$:
-
 $$
-f(x) = \sum_{i=1}^{k} y_i L_i(x), \qquad L_i(x) = \prod_{j \ne i} \frac{x - x_j}{x_i - x_j}
-$$
-
-Evaluating directly at $x = 0$ recovers the secret without needing all intermediate polynomial coefficients:
-
-$$
-S = f(0) = \sum_{i=1}^{k} y_i \prod_{j \ne i} \frac{-x_j}{x_i - x_j}
+f(x) = \sum_{i=1}^{k} y_i \prod_{j 
+e i} rac{x - x_j}{x_i - x_j}, \qquad S = f(0) = \sum_{i=1}^{k} y_i \prod_{j 
+e i} rac{-x_j}{x_i - x_j}
 $$
 
 ### Worked Numerical Example (`3-of-5` Quadratic)
 
-Suppose $f(x) = 7 - 2x + x^2$ with secret $S = 7$, and holders `K1`, `K2`, `K4` submit their shares:
+For $f(x) = 7 - 2x + x^2$ (`S = 7`), holders `K1=(1, 6)`, `K2=(2, 7)`, `K4=(4, 15)` reconstruct:
 
-| Holder | $x_i$ | $y_i = f(x_i)$ | $L_i(0) = \prod_{j \ne i} \frac{-x_j}{x_i - x_j}$ | Contribution $y_i \cdot L_i(0)$ |
+| Holder | $x_i$ | $y_i$ | $L_i(0)$ | $y_i \cdot L_i(0)$ |
 |---|---:|---:|---:|---:|
-| `K1` | `1` | `6` | $\frac{(-2)(-4)}{(1-2)(1-4)} = \frac{8}{3}$ | $6 \cdot \frac{8}{3} = 16$ |
-| `K2` | `2` | `7` | $\frac{(-1)(-4)}{(2-1)(2-4)} = \frac{4}{-2} = -2$ | $7 \cdot (-2) = -14$ |
-| `K4` | `4` | `15` | $\frac{(-1)(-2)}{(4-1)(4-2)} = \frac{2}{6} = \frac{1}{3}$ | $15 \cdot \frac{1}{3} = 5$ |
+| `K1` | `1` | `6` | $rac{8}{3}$ | `16` |
+| `K2` | `2` | `7` | `-2` | `-14` |
+| `K4` | `4` | `15` | $rac{1}{3}$ | `5` |
 
 $$
-S = 16 + (-14) + 5 = 7
+S = 16 - 14 + 5 = 7
 $$
-
-Implemented in [`vault7_math.py`](vault7_math.py) (`interpolate` and `reconstruct`) using exact `fractions.Fraction` (real mode) and modular inverses `pow(den, -1, p)` (`GF(p)` mode).
 
 ---
 
 ## Finite-Field Cryptography
 
-Continuous real-number graphs are educational analogies. Real cryptography uses a prime finite field $\mathbb{F}_p = GF(p)$:
-
-- **Exact Modular Arithmetic**: Addition, subtraction, multiplication, and division (via modular inverse $b^{-1} \bmod p$) never suffer floating-point rounding.
-- **Perfect Secrecy Below Threshold**: Given $m < k$ distinct shares, there are $p^{k-m}$ compatible degree $\le k-1$ polynomials—and exactly $p^{k-m-1}$ for **every** possible secret $S' \in \{0, \dots, p-1\}$.
+In prime finite field $GF(p)$, given $m < k$ distinct shares, there are $p^{k-m}$ compatible polynomials and $p^{k-m-1}$ for every candidate secret $S' \in GF(p)$—establishing perfect secrecy below threshold.
 
 ### Worked `GF(17)` Example (`5-of-7`)
 
-Using prime $p = 17$ and polynomial $f(x) = 7 + 3x + 5x^2 + 2x^3 + 11x^4 \pmod{17}$:
-
-- Shares: `K1=(1, 11)`, `K2=(2, 4)`, `K3=(3, 3)`, `K4=(4, 0)`, `K5=(5, 13)`, `K6=(6, 1)`, `K7=(7, 0)`
-- Reconstructing from `K1..K5` via modular Lagrange interpolation (`reconstruct(pts[:5], 5, 17)`) yields **$S = 7$**.
+$f(x) = 7 + 3x + 5x^2 + 2x^3 + 11x^4 \pmod{17}$ produces `K1=(1, 11)`, `K2=(2, 4)`, `K3=(3, 3)`, `K4=(4, 0)`, `K5=(5, 13)`, `K6=(6, 1)`, `K7=(7, 0)`. Reconstructing from `K1..K5` via `reconstruct(pts[:5], 5, 17)` recovers **$S = 7$**.
 
 ![Discrete Finite Field GF(17)](docs/graphs/finite-field.svg)
 
 ![Possible Secrets Before vs After Reconstruction](docs/graphs/possible-secrets-before-after.svg)
 
-> Small primes such as $p = 17$ are strictly for readable demonstrations; production vaults require large cryptographic primes (e.g., 256-bit+).
-
 ---
 
 ## Security Guarantees and Limitations
 
-| Security Control | Status in Current Build | Notes |
-|---|---|---|
-| **Exact `GF(p)` & CSPRNG (`secrets.randbelow`)** | Implemented (Educational) | Uniform random coefficients in `vault7_math.field` |
-| **Duplicate / Inconsistent Share Rejection** | Implemented | Verified in `vault7_math.reconstruct` |
-| **Leakage-Free Candidate Generation** | Implemented | Candidates never read `coeff[0]` |
-| **AES-256-GCM Payload Encryption** | Planned (Future Task) | Not yet implemented |
-| **Key Holder Authentication & RBAC** | Planned (Future Task) | Not yet implemented |
-| **Verifiable Secret Sharing (Feldman/Pedersen)** | Planned (Future Task) | Basic SSS cannot identify which extra share is malicious |
+- **Implemented**: Exact `GF(p)` arithmetic, `secrets.randbelow` sampling, duplicate/inconsistent share rejection, and leakage-free candidate curve generation.
+- **Planned (Future Tasks)**: Production AES-256-GCM encryption, holder authentication, and Verifiable Secret Sharing (Feldman/Pedersen) to identify specific malicious shares.
 
 ---
 
 ## Fault Tolerance and Redundancy
 
-Fault tolerance is $T = n - k$, representing how many authorized holders can be **unavailable** without blocking recovery:
+Fault tolerance $T = n - k$ measures unavailable-holder tolerance (not automatic protection against corrupted shares):
 
 ![Fault Tolerance Comparison](docs/graphs/fault-tolerance.svg)
 
@@ -759,22 +2641,18 @@ Fault tolerance is $T = n - k$, representing how many authorized holders can be 
 
 ## System Architecture
 
-### Current Streamlit Implementation vs. Planned Production Architecture
-
 ```mermaid
 flowchart TB
   subgraph Current["Implemented Now (Streamlit Educational Platform)"]
-    App["app.py (Session State & Router)"] --> Nav["ui/navigation.py (5-item Sidebar)"]
+    App["app.py"] --> Nav["ui/navigation.py"]
     App --> Theme["ui/theme.py + assets/styles.css"]
     App --> Views["views/ (Overview, Visualizer, Vault, Key Holders, Settings)"]
-    Views --> Charts["ui/charts.py (Plotly Graphs A-D)"]
-    Views --> Math["vault7_math.py (Fraction & GF(p) Engine)"]
-    Tests["tests/ (pytest + Streamlit AppTest)"] --> Math
-    Tests --> App
+    Views --> Charts["ui/charts.py (Plotly)"]
+    Views --> Math["vault7_math.py (Fraction & GF(p))"]
   end
   subgraph Planned["Planned Future Architecture"]
     Auth["Holder Authentication"] -.-> Crypto["AES-256-GCM + Cryptographic SSS"]
-    Crypto -.-> DB[("PostgreSQL Encrypted Storage")]
+    Crypto -.-> DB[("PostgreSQL")]
   end
 ```
 
@@ -782,16 +2660,16 @@ flowchart TB
 
 ## Technology Stack
 
-- **UI Framework**: Python, Streamlit (`>=1.40`)
-- **Visualization**: Plotly (`>=5.24`), NumPy (`>=1.26`), custom SVG generator (`scripts/generate_readme_graphs.py`)
-- **Mathematics**: Python `fractions.Fraction`, `secrets.randbelow`, exact modular arithmetic `GF(p)`
+- **UI**: Python, Streamlit (`>=1.40`)
+- **Visualization**: Plotly (`>=5.24`), NumPy (`>=1.26`), custom SVG generator ([`generate_readme_graphs.py`](scripts/generate_readme_graphs.py))
+- **Math**: `fractions.Fraction`, `secrets.randbelow`, exact modular arithmetic `GF(p)`
 - **Testing**: `pytest` + `streamlit.testing.v1.AppTest`
 
 ---
 
 ## Application Screenshots
 
-> **Environment Note:** Automated browser screenshot capture (`chrome_devtools` MCP / headless Chrome `--screenshot`) was unavailable in this Windows environment, so live rendered screenshots under `docs/screenshots/` are not included rather than fabricating mockups. All 5 Streamlit views (`Overview`, `Master Vault`, `Key Holders`, `Shamir Visualizer`, `Settings`) were verified programmatically via `streamlit.testing.v1.AppTest` and live HTTP `200` server checks.
+> **Environment Note:** Automated browser screenshot capture (`chrome_devtools` MCP / headless Chrome `--screenshot`) was unavailable in this Windows environment, so rendered screenshots under `docs/screenshots/` are omitted rather than fabricated. All 5 Streamlit views were verified programmatically via `streamlit.testing.v1.AppTest` and live HTTP `200` server checks.
 
 ---
 
@@ -803,39 +2681,22 @@ Vault7/
 ├── app.py
 ├── vault7_math.py
 ├── requirements.txt
-├── .streamlit/
-│   └── config.toml
-├── assets/
-│   └── styles.css
-├── ui/
-│   ├── charts.py
-│   ├── components.py
-│   ├── navigation.py
-│   └── theme.py
-├── views/
-│   ├── key_holders.py
-│   ├── overview.py
-│   ├── settings.py
-│   ├── vault.py
-│   └── visualizer.py
+├── .streamlit/config.toml
+├── assets/styles.css
+├── ui/ (charts.py, components.py, navigation.py, theme.py)
+├── views/ (overview.py, visualizer.py, vault.py, key_holders.py, settings.py)
 ├── docs/
-│   ├── assets/
-│   │   └── vault7-banner.svg
+│   ├── assets/vault7-banner.svg
 │   └── graphs/
-│       ├── configurations/ (2-of-2 ... 5-of-7: 110 case SVGs + 18 overviews)
+│       ├── configurations/ (2-of-2 ... 5-of-7: 110 individual case-*.svg files)
 │       ├── polynomial-degrees.svg
 │       ├── threshold-heatmap.svg
 │       ├── fault-tolerance.svg
 │       ├── finite-field.svg
 │       ├── combination-distribution.svg
-│       ├── possible-secrets-before-after.svg
-│       └── 4-vs-5-comparison.svg
-├── scripts/
-│   └── generate_readme_graphs.py
-└── tests/
-    ├── test_streamlit_math.py
-    ├── test_streamlit_app.py
-    └── test_readme_docs.py
+│       └── possible-secrets-before-after.svg
+├── scripts/generate_readme_graphs.py
+└── tests/ (test_streamlit_math.py, test_streamlit_app.py, test_readme_docs.py)
 ```
 
 ---
@@ -850,9 +2711,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Open `http://localhost:8501`.
-
-To regenerate all documentation SVGs deterministically:
+Regenerate all 110 scenario SVGs + supporting SVGs:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\generate_readme_graphs.py
@@ -870,15 +2729,13 @@ To regenerate all documentation SVGs deterministically:
 
 ## Future Development Roadmap
 
-- **Cryptographic Core**: Production 256-bit+ prime finite-field Shamir Secret Sharing and AES-256-GCM authenticated encryption.
-- **Verifiable Secret Sharing**: Commitment-based share verification to detect corrupted or malicious shares.
-- **Authentication & Auditability**: Multi-party custodian authentication, time-bounded unlock ceremonies, and tamper-evident audit logs.
-- **Authorized Threshold Resharing**: Securely rotating `(k, n)` parameters without exposing the reconstructed master key in plaintext.
+- Production 256-bit+ prime finite-field Shamir Secret Sharing and AES-256-GCM encryption.
+- Verifiable Secret Sharing (commitments) to detect malicious/corrupted shares.
+- Multi-party custodian authentication, audit logs, and authorized threshold resharing.
 
 ---
 
 ## References
 
 - Adi Shamir, *"How to Share a Secret"*, Communications of the ACM, Vol. 22, No. 11 (1979), pp. 612–613.
-- NIST SP 800-57 / Cryptographic Key Management Guidelines.
-- Streamlit & Plotly Documentation.
+- NIST SP 800-57 Cryptographic Key Management Guidelines.

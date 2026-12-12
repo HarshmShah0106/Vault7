@@ -1,56 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="3-of-7 Scenario with 4 selected shares">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" role="img" aria-label="3-of-7 Threshold Case 4">
   <defs>
-    <radialGradient id="v7Glow" cx="18%" cy="10%" r="85%">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.16"/>
+    <radialGradient id="v7Glow" cx="16%" cy="8%" r="85%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.14"/>
       <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#080C14" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="plotClip">
-      <rect x="64" y="64" width="664" height="322" rx="8"/>
+      <rect x="92.0" y="124.0" width="1068.0" height="492.0" rx="10"/>
     </clipPath>
   </defs>
-  <rect width="760" height="440" rx="16" fill="#080C14"/>
-  <rect width="760" height="440" rx="16" fill="url(#v7Glow)"/>
-  <rect x="1" y="1" width="758" height="438" rx="15" fill="none" stroke="#94A3B8" stroke-opacity="0.16"/>
+  <rect width="1200" height="720" rx="18" fill="#080C14"/>
+  <rect width="1200" height="720" rx="18" fill="url(#v7Glow)"/>
+  <rect x="1" y="1" width="1198" height="718" rx="17" fill="none" stroke="#94A3B8" stroke-opacity="0.18"/>
 
-  <text x="24" y="34" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="16" font-weight="600">3-of-7 Threshold — 4 of 7 Shares Selected (deg &#8804; 2)</text>
-  <text x="736" y="34" text-anchor="end" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">UNLOCKED (S = 7)</text>
-  <rect x="64.0" y="64.0" width="664.0" height="322.0" rx="8" fill="#101827" fill-opacity="0.65" stroke="#94A3B8" stroke-opacity="0.14"/>
-  <line x1="84.8" y1="64.0" x2="84.8" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="84.8" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">-1</text>
-  <line x1="188.5" y1="64.0" x2="188.5" y2="386.0" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1"/>
-  <text x="188.5" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">0</text>
-  <line x1="292.2" y1="64.0" x2="292.2" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="292.2" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">1</text>
-  <line x1="396.0" y1="64.0" x2="396.0" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="396.0" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">2</text>
-  <line x1="499.8" y1="64.0" x2="499.8" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="499.8" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">3</text>
-  <line x1="603.5" y1="64.0" x2="603.5" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="603.5" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">4</text>
-  <line x1="707.2" y1="64.0" x2="707.2" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="707.2" y="404.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">5</text>
-  <line x1="64.0" y1="386.0" x2="728.0" y2="386.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="56.0" y="390.0" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">-2.8</text>
-  <line x1="64.0" y1="305.5" x2="728.0" y2="305.5" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="56.0" y="309.5" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">1.5</text>
-  <line x1="64.0" y1="225.0" x2="728.0" y2="225.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="56.0" y="229.0" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">5.8</text>
-  <line x1="64.0" y1="144.5" x2="728.0" y2="144.5" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="56.0" y="148.5" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">10.1</text>
-  <line x1="64.0" y1="64.0" x2="728.0" y2="64.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="56.0" y="68.0" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">14.4</text>
+  <text x="40" y="44" fill="#F1F5F9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700">3-of-7 Threshold — Case 4: 4 of 7 Shares Selected</text>
+  <text x="40" y="70" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13">Required k = 3   |   Max Degree = 2 (Quadratic)   |   Selected m = 4   |   Fault Tolerance T = 4</text>
+  <rect x="920" y="22" width="240" height="36" rx="10" fill="rgba(52, 211, 153, 0.12)" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="1040" y="45" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">UNLOCKED · S = 7</text>
+  <line x1="40" y1="100" x2="64" y2="100" stroke="#34D399" stroke-width="2.5"/>
+  <text x="72" y="104" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="12">Reconstructed polynomial (S = 7)</text>
+  <circle cx="253" cy="100" r="5" fill="#60A5FA"/>
+  <text x="265" y="104" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="12">Selected Shares</text>
+  <rect x="92.0" y="124.0" width="1068.0" height="492.0" rx="10" fill="#101827" fill-opacity="0.68" stroke="#94A3B8" stroke-opacity="0.16"/>
+  <line x1="114.7" y1="124.0" x2="114.7" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="114.7" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">-1</text>
+  <line x1="228.3" y1="124.0" x2="228.3" y2="616.0" stroke="#94A3B8" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="228.3" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">0</text>
+  <line x1="342.0" y1="124.0" x2="342.0" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="342.0" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">1</text>
+  <line x1="455.6" y1="124.0" x2="455.6" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="455.6" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">2</text>
+  <line x1="569.2" y1="124.0" x2="569.2" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="569.2" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">3</text>
+  <line x1="682.8" y1="124.0" x2="682.8" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="682.8" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">4</text>
+  <line x1="796.4" y1="124.0" x2="796.4" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="796.4" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">5</text>
+  <line x1="910.0" y1="124.0" x2="910.0" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="910.0" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">6</text>
+  <line x1="1023.7" y1="124.0" x2="1023.7" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="1023.7" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">7</text>
+  <line x1="1137.3" y1="124.0" x2="1137.3" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="1137.3" y="638.0" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">8</text>
+  <line x1="92.0" y1="616.0" x2="1160.0" y2="616.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="80.0" y="620.0" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">-6.2</text>
+  <line x1="92.0" y1="517.6" x2="1160.0" y2="517.6" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="80.0" y="521.6" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">0.2</text>
+  <line x1="92.0" y1="419.2" x2="1160.0" y2="419.2" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="80.0" y="423.2" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">6.5</text>
+  <line x1="92.0" y1="320.8" x2="1160.0" y2="320.8" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="80.0" y="324.8" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">12.9</text>
+  <line x1="92.0" y1="222.4" x2="1160.0" y2="222.4" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="80.0" y="226.4" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">19.3</text>
+  <line x1="92.0" y1="124.0" x2="1160.0" y2="124.0" stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="80.0" y="128.0" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">25.6</text>
+  <text x="626.0" y="664.0" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="13" font-weight="500">Key Holder Coordinate (x)</text>
+  <text x="26" y="370.0" text-anchor="middle" transform="rotate(-90 26 370.0)" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="13" font-weight="500">Polynomial Evaluation f(x)</text>
   <g clip-path="url(#plotClip)">
-    <polyline fill="none" stroke="#34D399" stroke-width="3" stroke-opacity="0.88" points="64.0,73.6 67.7,78.0 71.4,82.5 75.1,86.9 78.8,91.2 82.5,95.5 86.3,99.8 90.0,104.0 93.7,108.2 97.4,112.4 101.1,116.5 104.8,120.6 108.5,124.6 112.2,128.6 115.9,132.6 119.6,136.5 123.4,140.4 127.1,144.3 130.8,148.1 134.5,151.8 138.2,155.6 141.9,159.3 145.6,162.9 149.3,166.6 153.0,170.2 156.7,173.7 160.4,177.2 164.2,180.7 167.9,184.1 171.6,187.5 175.3,190.9 179.0,194.2 182.7,197.5 186.4,200.7 190.1,203.9 193.8,207.1 197.5,210.2 201.3,213.3 205.0,216.3 208.7,219.3 212.4,222.3 216.1,225.3 219.8,228.2 223.5,231.0 227.2,233.8 230.9,236.6 234.6,239.4 238.3,242.1 242.1,244.7 245.8,247.4 249.5,250.0 253.2,252.5 256.9,255.0 260.6,257.5 264.3,260.0 268.0,262.4 271.7,264.7 275.4,267.1 279.2,269.3 282.9,271.6 286.6,273.8 290.3,276.0 294.0,278.1 297.7,280.2 301.4,282.3 305.1,284.3 308.8,286.3 312.5,288.2 316.2,290.1 320.0,292.0 323.7,293.8 327.4,295.6 331.1,297.4 334.8,299.1 338.5,300.8 342.2,302.4 345.9,304.0 349.6,305.6 353.3,307.1 357.1,308.6 360.8,310.0 364.5,311.4 368.2,312.8 371.9,314.1 375.6,315.4 379.3,316.7 383.0,317.9 386.7,319.1 390.4,320.2 394.1,321.3 397.9,322.4 401.6,323.4 405.3,324.4 409.0,325.4 412.7,326.3 416.4,327.2 420.1,328.0 423.8,328.8 427.5,329.6 431.2,330.3 434.9,331.0 438.7,331.6 442.4,332.2 446.1,332.8 449.8,333.3 453.5,333.8 457.2,334.3 460.9,334.7 464.6,335.1 468.3,335.4 472.0,335.7 475.8,336.0 479.5,336.2 483.2,336.4 486.9,336.6 490.6,336.7 494.3,336.8 498.0,336.8 501.7,336.8 505.4,336.8 509.1,336.7 512.8,336.6 516.6,336.4 520.3,336.2 524.0,336.0 527.7,335.7 531.4,335.4 535.1,335.1 538.8,334.7 542.5,334.3 546.2,333.8 549.9,333.3 553.7,332.8 557.4,332.2 561.1,331.6 564.8,330.9 568.5,330.3 572.2,329.5 575.9,328.8 579.6,328.0 583.3,327.1 587.0,326.2 590.7,325.3 594.5,324.4 598.2,323.4 601.9,322.3 605.6,321.3 609.3,320.2 613.0,319.0 616.7,317.8 620.4,316.6 624.1,315.4 627.8,314.1 631.6,312.7 635.3,311.3 639.0,309.9 642.7,308.5 646.4,307.0 650.1,305.5 653.8,303.9 657.5,302.3 661.2,300.7 664.9,299.0 668.6,297.3 672.4,295.5 676.1,293.7 679.8,291.9 683.5,290.0 687.2,288.1 690.9,286.2 694.6,284.2 698.3,282.1 702.0,280.1 705.7,278.0 709.5,275.8 713.2,273.7 716.9,271.5 720.6,269.2 724.3,266.9 728.0,264.6"/>
-    <polygon points="188.5,194.5 196.5,202.5 188.5,210.5 180.5,202.5" fill="#FBBF24"/>
-    <circle cx="292.2" cy="277.1" r="5.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.5"/>
-    <text x="292.2" y="267.1" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">K1</text>
-    <circle cx="396.0" cy="321.9" r="5.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.5"/>
-    <text x="396.0" y="311.9" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">K2</text>
-    <circle cx="499.8" cy="336.8" r="5.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.5"/>
-    <text x="499.8" y="326.8" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">K3</text>
-    <circle cx="603.5" cy="321.9" r="5.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.5"/>
-    <text x="603.5" y="311.9" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">K4</text>
+    <polyline fill="none" stroke="#34D399" stroke-width="3.5" stroke-opacity="0.9" points="92.0,305.2 96.1,309.0 100.2,312.7 104.4,316.4 108.5,320.0 112.6,323.6 116.7,327.2 120.9,330.8 125.0,334.3 129.1,337.8 133.2,341.2 137.4,344.7 141.5,348.1 145.6,351.4 149.7,354.7 153.9,358.0 158.0,361.3 162.1,364.5 166.2,367.7 170.3,370.9 174.5,374.0 178.6,377.1 182.7,380.2 186.8,383.2 191.0,386.2 195.1,389.2 199.2,392.1 203.3,395.0 207.5,397.9 211.6,400.7 215.7,403.5 219.8,406.3 224.0,409.1 228.1,411.8 232.2,414.4 236.3,417.1 240.4,419.7 244.6,422.3 248.7,424.8 252.8,427.3 256.9,429.8 261.1,432.3 265.2,434.7 269.3,437.1 273.4,439.4 277.6,441.7 281.7,444.0 285.8,446.3 289.9,448.5 294.1,450.7 298.2,452.8 302.3,454.9 306.4,457.0 310.5,459.1 314.7,461.1 318.8,463.1 322.9,465.1 327.0,467.0 331.2,468.9 335.3,470.7 339.4,472.6 343.5,474.4 347.7,476.1 351.8,477.9 355.9,479.6 360.0,481.2 364.2,482.9 368.3,484.5 372.4,486.0 376.5,487.6 380.6,489.1 384.8,490.6 388.9,492.0 393.0,493.4 397.1,494.8 401.3,496.1 405.4,497.4 409.5,498.7 413.6,499.9 417.8,501.2 421.9,502.3 426.0,503.5 430.1,504.6 434.3,505.7 438.4,506.7 442.5,507.7 446.6,508.7 450.7,509.7 454.9,510.6 459.0,511.5 463.1,512.3 467.2,513.1 471.4,513.9 475.5,514.7 479.6,515.4 483.7,516.1 487.9,516.8 492.0,517.4 496.1,518.0 500.2,518.5 504.4,519.1 508.5,519.6 512.6,520.0 516.7,520.5 520.8,520.9 525.0,521.2 529.1,521.6 533.2,521.9 537.3,522.1 541.5,522.4 545.6,522.6 549.7,522.7 553.8,522.9 558.0,523.0 562.1,523.0 566.2,523.1 570.3,523.1 574.5,523.1 578.6,523.0 582.7,522.9 586.8,522.8 590.9,522.6 595.1,522.5 599.2,522.2 603.3,522.0 607.4,521.7 611.6,521.4 615.7,521.0 619.8,520.6 623.9,520.2 628.1,519.8 632.2,519.3 636.3,518.8 640.4,518.2 644.6,517.7 648.7,517.0 652.8,516.4 656.9,515.7 661.1,515.0 665.2,514.3 669.3,513.5 673.4,512.7 677.5,511.9 681.7,511.0 685.8,510.1 689.9,509.1 694.0,508.2 698.2,507.2 702.3,506.1 706.4,505.1 710.5,504.0 714.7,502.8 718.8,501.7 722.9,500.5 727.0,499.3 731.2,498.0 735.3,496.7 739.4,495.4 743.5,494.0 747.6,492.6 751.8,491.2 755.9,489.7 760.0,488.3 764.1,486.7 768.3,485.2 772.4,483.6 776.5,482.0 780.6,480.3 784.8,478.6 788.9,476.9 793.0,475.2 797.1,473.4 801.3,471.6 805.4,469.7 809.5,467.8 813.6,465.9 817.7,464.0 821.9,462.0 826.0,460.0 830.1,458.0 834.2,455.9 838.4,453.8 842.5,451.6 846.6,449.5 850.7,447.3 854.9,445.0 859.0,442.7 863.1,440.4 867.2,438.1 871.4,435.7 875.5,433.3 879.6,430.9 883.7,428.4 887.8,425.9 892.0,423.4 896.1,420.8 900.2,418.2 904.3,415.6 908.5,413.0 912.6,410.3 916.7,407.5 920.8,404.8 925.0,402.0 929.1,399.2 933.2,396.3 937.3,393.4 941.5,390.5 945.6,387.5 949.7,384.6 953.8,381.5 957.9,378.5 962.1,375.4 966.2,372.3 970.3,369.1 974.4,366.0 978.6,362.7 982.7,359.5 986.8,356.2 990.9,352.9 995.1,349.6 999.2,346.2 1003.3,342.8 1007.4,339.3 1011.6,335.9 1015.7,332.4 1019.8,328.8 1023.9,325.2 1028.0,321.6 1032.2,318.0 1036.3,314.3 1040.4,310.6 1044.5,306.9 1048.7,303.1 1052.8,299.3 1056.9,295.5 1061.0,291.6 1065.2,287.7 1069.3,283.8 1073.4,279.8 1077.5,275.8 1081.7,271.8 1085.8,267.8 1089.9,263.7 1094.0,259.5 1098.1,255.4 1102.3,251.2 1106.4,247.0 1110.5,242.7 1114.6,238.4 1118.8,234.1 1122.9,229.8 1127.0,225.4 1131.1,221.0 1135.3,216.5 1139.4,212.0 1143.5,207.5 1147.6,203.0 1151.8,198.4 1155.9,193.8 1160.0,189.1"/>
+    <polygon points="228.3,401.9 238.3,411.9 228.3,421.9 218.3,411.9" fill="#FBBF24" stroke="#080C14" stroke-width="1.5"/>
+    <text x="244.3" y="416.9" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">S = 7</text>
+    <circle cx="342.0" cy="473.7" r="6.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.8"/>
+    <text x="342.0" y="461.7" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">K1</text>
+    <circle cx="455.6" cy="510.7" r="6.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.8"/>
+    <text x="455.6" y="498.7" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">K2</text>
+    <circle cx="569.2" cy="523.1" r="6.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.8"/>
+    <text x="569.2" y="511.1" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">K3</text>
+    <circle cx="682.8" cy="510.7" r="6.5" fill="#60A5FA" stroke="#080C14" stroke-width="1.8"/>
+    <text x="682.8" y="498.7" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">K4</text>
   </g>
-  <text x="396.0" y="426" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="12">Holder Coordinate (x) — Synthetic Educational Demo</text>
+  <text x="40" y="698" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">Threshold satisfied (4 &#8805; 3): Lagrange interpolation uniquely determines the quadratic curve and recovers S = 7 at x = 0.</text>
 </svg>

@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="Fault Tolerance T = n - k">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="100%" role="img" aria-label="Fault Tolerance T = n - k">
   <defs>
-    <radialGradient id="v7Glow" cx="18%" cy="10%" r="85%">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.16"/>
+    <radialGradient id="v7Glow" cx="16%" cy="8%" r="85%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.14"/>
       <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#080C14" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="plotClip">
-      <rect x="64" y="64" width="664" height="242" rx="8"/>
+      <rect x="40" y="60" width="680" height="260" rx="10"/>
     </clipPath>
   </defs>
-  <rect width="760" height="360" rx="16" fill="#080C14"/>
-  <rect width="760" height="360" rx="16" fill="url(#v7Glow)"/>
-  <rect x="1" y="1" width="758" height="358" rx="15" fill="none" stroke="#94A3B8" stroke-opacity="0.16"/>
+  <rect width="760" height="360" rx="18" fill="#080C14"/>
+  <rect width="760" height="360" rx="18" fill="url(#v7Glow)"/>
+  <rect x="1" y="1" width="758" height="358" rx="17" fill="none" stroke="#94A3B8" stroke-opacity="0.18"/>
 
-  <text x="24" y="34" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="17" font-weight="600">Fault Tolerance (T = n - k) Across Representative Configurations</text>
+  <text x="24" y="34" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="17" font-weight="600">Fault Tolerance (T = n - k) Across Configurations</text>
   <text x="36" y="88" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="12">2-of-2</text>
   <rect x="130" y="74" width="440" height="20" rx="6" fill="#101827" stroke="#94A3B8" stroke-opacity="0.15"/>
   <text x="585" y="88" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">T = 0 offline tolerated</text>

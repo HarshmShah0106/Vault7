@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="Valid Threshold Configuration Heatmap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" role="img" aria-label="Valid Threshold Configuration Heatmap">
   <defs>
-    <radialGradient id="v7Glow" cx="18%" cy="10%" r="85%">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.16"/>
+    <radialGradient id="v7Glow" cx="16%" cy="8%" r="85%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.14"/>
       <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#080C14" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="plotClip">
-      <rect x="64" y="64" width="664" height="302" rx="8"/>
+      <rect x="40" y="60" width="680" height="320" rx="10"/>
     </clipPath>
   </defs>
-  <rect width="760" height="420" rx="16" fill="#080C14"/>
-  <rect width="760" height="420" rx="16" fill="url(#v7Glow)"/>
-  <rect x="1" y="1" width="758" height="418" rx="15" fill="none" stroke="#94A3B8" stroke-opacity="0.16"/>
+  <rect width="760" height="420" rx="18" fill="#080C14"/>
+  <rect width="760" height="420" rx="18" fill="url(#v7Glow)"/>
+  <rect x="1" y="1" width="758" height="418" rx="17" fill="none" stroke="#94A3B8" stroke-opacity="0.18"/>
 
   <text x="24" y="34" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="17" font-weight="600">Valid Threshold Configurations: C(n, k) Unlocking Teams</text>
   <text x="48" y="98" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">n=2</text>
