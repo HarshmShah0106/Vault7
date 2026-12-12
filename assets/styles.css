@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --background: #080C14;
+    --surface: #101827;
+    --glass-rgb: 148, 163, 184;
+
+    --glass-opacity: 0.07;
+    --glass-blur: 24px;
+    --glass-border-opacity: 0.12;
+    --ambient-intensity: 0.80;
+
+    --accent: #818CF8;
+    --success: #34D399;
+    --warning: #FBBF24;
+    --danger: #FB7185;
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    --transition-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Global App Canvas & Ambient Lighting */
+html, body, [data-testid="stAppViewContainer"] {
+    background-color: var(--background) !important;
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+[data-testid="stAppViewContainer"]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--ambient-intensity);
+    background-image:
+        radial-gradient(880px 480px at 16% -6%, rgba(129, 140, 248, 0.14), transparent 65%),
+        radial-gradient(720px 420px at 88% 10%, rgba(56, 189, 248, 0.08), transparent 65%),
+        radial-gradient(640px 400px at 50% 98%, rgba(52, 211, 153, 0.05), transparent 65%);
+}
+
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+.block-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px !important;
+    padding-top: 2.25rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: clamp(1rem, 3vw, 2.5rem) !important;
+    padding-right: clamp(1rem, 3vw, 2.5rem) !important;
+}
+
+/* Typography */
+h1, h2, h3 {
+    color: var(--text-primary) !important;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem) !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.35rem !important;
+}
+
+h2 {
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem) !important;
+    font-weight: 600 !important;
+}
+
+p, li, label {
+    color: var(--text-secondary);
+}
+
+code, pre, .v7-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background: rgba(16, 24, 39, 0.72) !important;
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    border-right: 1px solid rgba(var(--glass-rgb), var(--glass-border-opacity)) !important;
+}
+
+[data-testid="stSidebar"] .stRadio > div {
+    gap: 4px;
+}
+
+[data-testid="stSidebar"] .stRadio label {
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+    margin: 0;
+}
+
+[data-testid="stSidebar"] .stRadio label:hover {
+    background: rgba(var(--glass-rgb), 0.08);
+    color: var(--text-primary);
+}
+
+/* Glass Surface Primitives */
+.v7-glass {
+    background: rgba(var(--glass-rgb), var(--glass-opacity));
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    border: 1px solid rgba(var(--glass-rgb), var(--glass-border-opacity));
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.v7-glass-compact {
+    background: rgba(var(--glass-rgb), calc(var(--glass-opacity) * 0.85));
+    backdrop-filter: blur(calc(var(--glass-blur) * 0.75)) saturate(130%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.75)) saturate(130%);
+    border: 1px solid rgba(var(--glass-rgb), var(--glass-border-opacity));
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .v7-glass, .v7-glass-compact, [data-testid="stSidebar"] {
+        background: var(--surface) !important;
+    }
+}
+
+/* Status Banners */
+.v7-status {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    border: 1px solid rgba(var(--glass-rgb), var(--glass-border-opacity));
+    transition: all var(--transition-fast);
+}
+
+.v7-status-locked {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.28);
+}
+
+.v7-status-unlocked {
+    background: rgba(52, 211, 153, 0.10);
+    border-color: rgba(52, 211, 153, 0.34);
+}
+
+.v7-status-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.v7-status-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Consolidated Metric Strip */
+.v7-metric-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--spacing-md);
+    background: rgba(var(--glass-rgb), var(--glass-opacity));
+    border: 1px solid rgba(var(--glass-rgb), var(--glass-border-opacity));
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+}
+
+.v7-metric-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.v7-metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 2px;
+}
+
+/* Native Streamlit Buttons, Inputs & Expanders */
+.stButton > button {
+    min-height: 40px;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid rgba(var(--glass-rgb), var(--glass-border-opacity)) !important;
+    background: rgba(var(--glass-rgb), calc(var(--glass-opacity) * 1.1)) !important;
+    color: var(--text-primary) !important;
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+    transition: all var(--transition-fast) !important;
+    white-space: nowrap;
+}
+
+.stButton > button:hover {
+    border-color: rgba(129, 140, 248, 0.55) !important;
+    background: rgba(129, 140, 248, 0.14) !important;
+}
+
+.stButton > button[kind="primary"] {
+    background: rgba(129, 140, 248, 0.22) !important;
+    border-color: rgba(129, 140, 248, 0.65) !important;
+    color: #FFFFFF !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: rgba(129, 140, 248, 0.34) !important;
+}
+
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input {
+    background: rgba(var(--glass-rgb), 0.06) !important;
+    border: 1px solid rgba(var(--glass-rgb), var(--glass-border-opacity)) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+[data-testid="stExpander"] {
+    background: rgba(var(--glass-rgb), calc(var(--glass-opacity) * 0.7)) !important;
+    border: 1px solid rgba(var(--glass-rgb), var(--glass-border-opacity)) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+/* Focus Accessibility */
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* Reduced Motion */
+.v7-reduced-motion *,
+.v7-reduced-motion *::before,
+.v7-reduced-motion *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Mobile / Tablet Responsiveness */
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 1.25rem !important;
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
+    }
+    .v7-glass {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-md);
+    }
+    .v7-metric-strip {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 12px 14px;
+    }
+}
